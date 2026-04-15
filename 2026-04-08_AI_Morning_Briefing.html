@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-04-08 AI Morning Briefing</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', Arial, sans-serif;
+    background: #fff;
+    color: #1a1a1a;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* Header */
+  .header {
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+  }
+  .header .date-label {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.3;
+  }
+  .header .subtitle {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #555;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 40px;
+    page-break-inside: avoid;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .section-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .section-icon {
+    font-size: 16px;
+  }
+  .section-desc {
+    font-size: 11px;
+    color: #999;
+    margin-left: auto;
+  }
+
+  /* News Item */
+  .news-item {
+    margin-bottom: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .news-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .news-item .news-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .news-item .news-source {
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 8px;
+  }
+  .news-item .news-source a {
+    color: #555;
+    text-decoration: none;
+  }
+  .news-item .news-source a:hover { text-decoration: underline; }
+  .news-item .news-body {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  /* Practical tip */
+  .tip-box {
+    border-left: 2px solid #ddd;
+    padding: 8px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #555;
+    background: #fafafa;
+  }
+  .tip-box .tip-label {
+    font-weight: 700;
+    color: #1a1a1a;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+
+  /* Labels */
+  .label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .label-hot { background: #1a1a1a; color: #fff; }
+  .label-new { background: #f0f0f0; color: #444; }
+  .label-warn { background: #fff0f0; color: #c0392b; border: 1px solid #f5c6c6; }
+
+  /* GitHub Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  table thead tr {
+    background: #f7f7f7;
+  }
+  table thead th {
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #888;
+    padding: 8px 10px;
+    font-weight: 700;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  table tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+  }
+  table tbody tr:last-child { border-bottom: none; }
+  table tbody td {
+    padding: 10px 10px;
+    vertical-align: top;
+    color: #333;
+  }
+  table tbody td a {
+    color: #1a1a1a;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  table tbody td a:hover { text-decoration: underline; }
+  .star-badge {
+    display: inline-block;
+    background: #f7f7f7;
+    border: 1px solid #e0e0e0;
+    border-radius: 3px;
+    font-size: 11px;
+    padding: 1px 6px;
+    color: #444;
+    white-space: nowrap;
+  }
+
+  /* Summary Cards */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .summary-card {
+    background: #f7f7f7;
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .summary-card .sc-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+  }
+  .summary-card .sc-body {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* Callout */
+  .callout-warn {
+    background: #fff5f5;
+    border-left: 3px solid #c0392b;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #333;
+    border-radius: 0 4px 4px 0;
+  }
+  .callout-note {
+    background: #f7f7f7;
+    border-left: 3px solid #1a1a1a;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #333;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* HF Trending */
+  .hf-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .hf-item:last-child { border-bottom: none; }
+  .hf-rank {
+    font-size: 13px;
+    font-weight: 700;
+    color: #bbb;
+    min-width: 24px;
+  }
+  .hf-info .hf-name {
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .hf-info .hf-desc {
+    font-size: 12px;
+    color: #666;
+    margin-top: 2px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 11px;
+    color: #bbb;
+    text-align: center;
+  }
+
+  /* PDF Button */
+  #pdf-btn-wrap {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 9999;
+  }
+  #pdf-btn {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', Arial, sans-serif;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    transition: background 0.15s;
+  }
+  #pdf-btn:hover { background: #333; }
+
+  @media print {
+    #pdf-btn-wrap { display: none !important; }
+    @page { margin: 15mm 14mm; size: A4; }
+    .section { page-break-inside: avoid; }
+    body { font-size: 13px; }
+    .container { padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PDF Button -->
+<div id="pdf-btn-wrap">
+  <button id="pdf-btn" onclick="
+    document.title = '2026-04-08_AI_Morning_Briefing';
+    window.print();
+  ">🖨 PDF 저장</button>
+</div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="date-label">Wednesday, April 8, 2026</div>
+    <h1>🤖 AI 모닝 브리핑</h1>
+    <div class="subtitle">AI 전략 비서 | 오늘의 주요 AI 소식 · GitHub 트렌딩 · 게임 인사이트</div>
+  </div>
+
+  <!-- ① 메신저 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">📣</span>
+      <h2>메신저 — 뉴스 &amp; 이슈</h2>
+      <span class="section-desc">Rowan Cheung · The Rundown AI · 미라클레터</span>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-hot">HOT</span>
+        xAI, 230억 달러 기업가치 인정받으며 200억 달러 추가 조달
+      </div>
+      <div class="news-source">출처: <a href="https://www.therundown.ai/" target="_blank">The Rundown AI</a> / Rowan Cheung (@rowancheung)</div>
+      <div class="news-body">
+        Elon Musk의 AI 스타트업 xAI가 200억 달러(약 27조 원) 규모의 신규 투자를 유치하며 기업가치 2,300억 달러를 인정받았다. xAI는 비상장 상태를 유지하면서도 OpenAI·Anthropic을 빠르게 추격 중이며, X·Tesla·Optimus 로봇과의 심층 통합을 예고했다. OpenAI와 Anthropic은 IPO를 준비 중인 것으로 알려져 있어 AI 빅3의 자금 경쟁이 본격화될 전망이다.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-new">NEW</span>
+        Google, Gemini Deep Think 업그레이드 — 수학·코딩·과학 벤치마크 석권
+      </div>
+      <div class="news-source">출처: <a href="https://www.therundown.ai/" target="_blank">The Rundown AI</a> / <a href="https://llm-stats.com/llm-updates" target="_blank">LLM Stats</a></div>
+      <div class="news-body">
+        Google이 Gemini 3.1 Pro의 'Deep Think' 기능을 대폭 업그레이드해 16개 주요 벤치마크 중 13개에서 1위를 기록했다. ARC-AGI-2 점수 77.1%로 GPT-5.4 및 Claude 4.5를 앞질렀다. Google은 또한 Gemini API에 Standard·Flex·Priority·Batch·Caching 5단계 인퍼런스 티어를 도입해 비용 최적화가 가능해졌다.
+      </div>
+      <div class="callout-note">
+        <strong>주목:</strong> Gemini가 ChatGPT 대비 메모리·대화 기록 이전 기능도 제공 — 타 서비스 유저의 Gemini 전환 장벽이 대폭 낮아졌다.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-new">NEW</span>
+        OpenAI, ChatGPT Business 요금 인하 + Codex 종량제 출시
+      </div>
+      <div class="news-source">출처: <a href="https://blog.mean.ceo/new-ai-model-releases-news-april-2026/" target="_blank">New AI Model Releases · April 2026</a></div>
+      <div class="news-body">
+        OpenAI가 ChatGPT Business 연간 요금을 월 $25→$20로 인하(4월 2일 적용). 동시에 Business·Enterprise 팀을 위한 <strong>Codex 종량제 시트</strong>를 출시해 고정 좌석 비용 없이 토큰 소비량 기준으로만 과금한다. GPT-5.2 Thinking은 6월 5일 서비스 종료 예정.
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 발견자 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">💡</span>
+      <h2>발견자 — 창의적 활용</h2>
+      <span class="section-desc">일잘러 장피엠 · Greg Isenberg · Curious Refuge</span>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-hot">HOT</span>
+        Greg Isenberg: "2026년 모바일 앱은 당일 출시 가능 — Claude Code·Rork·Vibecode 활용법"
+      </div>
+      <div class="news-source">출처: <a href="https://x.com/gregisenberg/status/2005317303370486015" target="_blank">@GregIsenberg on X</a></div>
+      <div class="news-body">
+        스타트업 아이디어 전문가 Greg Isenberg가 AI 기반 모바일 앱 개발 플로우를 공개했다. ① Claude Code·Rork·Vibecode로 아이디어 당일 MVP 출시 → ② Claude Code로 로직 보강·엣지 케이스 처리 → ③ 핵심 인터랙션 설계의 3단계 프로세스다. 그는 "2026년 MCP 서버 구축은 2010년 모바일 앱 개발과 같다 — 선점자가 AI 네이티브 유통 채널을 갖게 될 것"이라고 강조했다.
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💼 실무 활용 팁</div>
+        Claude Code + Rork 조합으로 게임 프로토타입 MVP를 당일 제작, 사용자 반응을 빠르게 검증하는 린 개발 파이프라인 구축에 즉시 적용 가능.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-new">NEW</span>
+        Curious Refuge, AI 영화제 시즌 개막 — AIMA Spain 2026 & 시카고 AI 필름 페스티벌
+      </div>
+      <div class="news-source">출처: <a href="https://curiousrefuge.com/all-events//aima-spain-2026" target="_blank">Curious Refuge · AIMA Spain 2026</a></div>
+      <div class="news-body">
+        세계 최초 AI 영화 전문 교육 플랫폼 Curious Refuge의 4월 세션 등록이 4월 7일 개시됐다. AI 영화 시상식 AIMA가 4월 24~25일 스페인 마요르카에서 개최되며, 4월 17일 시카고 AI 필름 페스티벌도 예정돼 있다. Runway Gen-4 Turbo·Luma AI 등 최신 영상 AI를 활용한 창작 콘텐츠 트렌드가 빠르게 성숙하고 있다.
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💼 실무 활용 팁</div>
+        Runway Gen-4 Turbo를 활용해 게임 UA 광고 영상 소재를 실사 수준으로 자동 생성 — 촬영 비용 없이 고품질 플레이어블 광고 소재 확보 가능.
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 대행자 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">⚙️</span>
+      <h2>대행자 — 실행 &amp; 리뷰</h2>
+      <span class="section-desc">테디노트 · Riley Brown · David Ondrej</span>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-hot">HOT</span>
+        Riley Brown: "AI 에이전트 워크플로우 = 2010년 온라인 포커 멀티테이블링"
+      </div>
+      <div class="news-source">출처: <a href="https://x.com/rileybrown/status/1875989900899880997/photo/1" target="_blank">@rileybrown on X</a> / TikTok @rileybrown.ai</div>
+      <div class="news-body">
+        Riley Brown이 Claude MCP 튜토리얼을 공개하며, Notion 연동 → 유튜브 썸네일 5개 자동 생성 → 댓글 자동화까지 이어지는 에이전트 워크플로우를 시연했다. "2026년 AI 에이전트는 동시에 10~20개의 고부가 작업을 처리한다 — 포커 최강자들이 10~20개 테이블을 동시에 치던 것처럼"이라고 비유하며 업무 자동화의 확장성을 강조했다.
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💼 실무 활용 팁</div>
+        Claude + MCP Notion 연동으로 게임 릴리즈 노트 → SNS 콘텐츠 자동화 파이프라인 구성 가능. 반복 마케팅 업무를 에이전트에 위임하여 핵심 기획에 집중.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-new">NEW</span>
+        David Ondrej: 2026 AI 영상 툴 Top 5 비교 리뷰 — Runway Gen-4 Turbo 압승
+      </div>
+      <div class="news-source">출처: <a href="https://www.davidondrej.com/" target="_blank">David Ondrej</a> / <a href="https://aitoolsguide.in/top-5-ai-video-tools-for-creators-2026-picks/" target="_blank">AI Tools Guide</a></div>
+      <div class="news-body">
+        <strong>Runway Gen-4 Turbo</strong>가 이미지→영상 변환·카메라 무빙·영화적 품질에서 최고점을 받았다. <strong>Luma AI</strong>는 자연스러운 조명·심도로 스토리텔링에 강점, <strong>Pictory</strong>는 스크립트 기반 단편 영상 제작 속도가 가장 빠르다. David Ondrej는 $45K/월 규모 AI 커뮤니티를 운영하며 실무 중심 리뷰로 30만+ 구독자를 보유 중.
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 연구자 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🔬</span>
+      <h2>연구자 — 심층 &amp; 논문</h2>
+      <span class="section-desc">Andrej Karpathy · Two Minute Papers · Weekly Deep Dive</span>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-hot">HOT</span>
+        Karpathy의 LLM Wiki 시스템: "AI가 직접 100편 아티클·40만 단어 위키를 구축한다"
+      </div>
+      <div class="news-source">출처: <a href="https://medium.com/neuralnotions/andrej-karpathy-stopped-using-ai-to-write-code-hes-using-it-to-build-a-second-brain-instead-cddceadc5df5" target="_blank">Medium · Neural Notions</a> / <a href="https://www.analyticsvidhya.com/blog/2026/04/llm-wiki-by-andrej-karpathy/" target="_blank">Analytics Vidhya</a></div>
+      <div class="news-body">
+        Karpathy가 4월 3일 공개한 새로운 접근법: 원시 연구 자료를 폴더에 넣으면 LLM이 쿼리 시점이 아닌 <strong>수집 시점에 처리</strong>해 영구적인 인터링크 위키를 생성한다. 한 주제에 대해 100편 아티클·40만 단어 규모의 지식 베이스가 자동 구축되었다. "두 번째 뇌(Second Brain)"를 AI가 직접 관리하는 새로운 지식 관리 패러다임이다.
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💼 실무 활용 팁</div>
+        게임 기획 문서·유저 리서치·경쟁사 분석 자료를 LLM 위키로 변환하면, 팀원 온보딩 및 의사결정 참조 시간을 대폭 단축할 수 있다.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-new">NEW</span>
+        Karpathy의 AutoResearch: 630줄 Python으로 AI가 700번 실험 자율 수행
+      </div>
+      <div class="news-source">출처: <a href="https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/" target="_blank">Fortune</a> / <a href="https://www.abhs.in/blog/andrej-karpathy-autoresearch-autonomous-ai-ml-experiments-2026" target="_blank">abhs.in</a></div>
+      <div class="news-body">
+        630줄의 Python 스크립트로 AI 에이전트가 연구 질문 설계 → 코드 작성 → GPU 실험 → 결과 분석 → 후속 실험 설계까지 완전 자율 수행. 2일 연속 가동 시 700회 실험을 통해 소형 언어모델 학습 속도를 개선하는 최적화 방법 20가지를 독자적으로 발견했다. AI 자율 연구의 실현 가능성을 실증한 랜드마크 사례로 평가된다.
+      </div>
+      <div class="callout-note">
+        <strong>함의:</strong> OpenWorldLib(세계 모델 표준 프레임워크)·MEDPAI(의료 영상 AI) 등 연구 플랫폼 간 자율화 속도가 가속화되고 있다.
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ 그 외 AI 뉴스 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">📰</span>
+      <h2>그 외 AI 뉴스 — Claude · ChatGPT · Gemini</h2>
+      <span class="section-desc">최신 모델 업데이트 &amp; 플랫폼 동향</span>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-hot">HOT</span>
+        GPT-5.4 출시 (3월 5일) · Grok 4.20 팩추얼리티 특화 릴리즈
+      </div>
+      <div class="news-source">출처: <a href="https://blog.mean.ceo/new-ai-model-releases-news-april-2026/" target="_blank">New AI Model Releases · April 2026</a> / <a href="https://www.nxcode.io/resources/news/grok-5-release-date-latest-news-2026" target="_blank">NxCode</a></div>
+      <div class="news-body">
+        <strong>GPT-5.4</strong>가 컴퓨터 사용(Computer Use) 벤치마크에서 최고점을 기록하며 GDPval 83% 달성. <strong>Grok 4.20</strong>은 최신 뉴스·이벤트 정확도 벤치마크에서 3월 프론티어 모델 중 1위를 차지하며 팩추얼리티 격차를 좁혔다. xAI는 공식 채널을 통해 <strong>Grok 5</strong>를 2026년 2분기 출시 예정으로 예고했다.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-new">NEW</span>
+        Gemini, ChatGPT·Claude 대화 기록 통째로 가져오기 기능 출시
+      </div>
+      <div class="news-source">출처: <a href="https://www.business-standard.com/technology/tech-news/gemini-lets-import-memory-chats-from-chatgpt-claude-how-to-use-126032700463_1.html" target="_blank">Business Standard</a></div>
+      <div class="news-body">
+        Google이 Gemini에 타 AI 서비스(ChatGPT·Claude)의 개인 메모리 및 전체 대화 기록을 불러오는 이전 기능을 도입했다. 기존 컨텍스트를 잃지 않고 Gemini로 전환할 수 있어 사용자 락인 해소가 기대된다. Claude·ChatGPT·Gemini 모두 브라우저 에이전트 모드(멀티스텝 웹 작업 자율 처리)를 공식 지원 중.
+      </div>
+    </div>
+
+    <!-- HF Trending -->
+    <div style="margin-top: 20px;">
+      <div style="font-size: 13px; font-weight: 700; margin-bottom: 12px; color: #1a1a1a;">🤗 Hugging Face 트렌딩 요약</div>
+      <div class="hf-item">
+        <div class="hf-rank">#1</div>
+        <div class="hf-info">
+          <div class="hf-name">MEDPAI <span class="label label-new">NEW</span></div>
+          <div class="hf-desc">CT·X-ray 업로드 시 Gemma 4 33B가 자동으로 소견 보고서 생성 — 의료 영상 분석 AI 멀티모달 스페이스</div>
+        </div>
+      </div>
+      <div class="hf-item">
+        <div class="hf-rank">#2</div>
+        <div class="hf-info">
+          <div class="hf-name">SAM3 + Qwen-3.5 Image Detection Demo</div>
+          <div class="hf-desc">SAM3 세그멘테이션 + Qwen-3.5 멀티모달 추론으로 이미지/영상 클릭 기반 분할 지원</div>
+        </div>
+      </div>
+      <div class="hf-item">
+        <div class="hf-rank">#3</div>
+        <div class="hf-info">
+          <div class="hf-name">Hello 3D World</div>
+          <div class="hf-desc">자연어 명령으로 3D 모델을 제어하는 스페이스 — 게임 에셋 프로토타이핑에 유용</div>
+        </div>
+      </div>
+      <div class="hf-item">
+        <div class="hf-rank">#4</div>
+        <div class="hf-info">
+          <div class="hf-name">OpenWorldLib (Paper)</div>
+          <div class="hf-desc">인식·상호작용·장기 메모리를 통합한 월드 모델 표준 프레임워크 — AAA 게임 데이터셋 기반</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ GitHub 트렌딩 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">⭐</span>
+      <h2>GitHub AI 오픈소스 트렌딩</h2>
+      <span class="section-desc">누적 인기 + 급상승 리포지토리</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">리포지토리</th>
+          <th style="width:14%">스타</th>
+          <th>핵심 요약</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <a href="https://github.com/openclaw/openclaw" target="_blank">OpenClaw</a>
+            <br><span class="label label-hot">급상승</span>
+          </td>
+          <td><span class="star-badge">★ 210k+</span></td>
+          <td>
+            <strong>로컬 AI 개인 비서</strong> — WhatsApp·Telegram·Slack·Discord 등 50개+ 통합. 자체 디바이스에서 완전 실행. 9k→60k 급등 후 210k 돌파, 2026년 GitHub 역대 최고 성장 속도 기록.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://github.com/open-webui/open-webui" target="_blank">Open WebUI</a>
+            <br><span class="label label-new">NEW</span>
+          </td>
+          <td><span class="star-badge">★ 124k+</span></td>
+          <td>
+            <strong>완전 오프라인 셀프호스팅 AI 플랫폼</strong> — 2억 8200만+ 다운로드. 로컬 LLM 웹 UI 표준으로 자리잡음.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://github.com/langflow-ai/langflow" target="_blank">Langflow</a>
+          </td>
+          <td><span class="star-badge">★ 140k</span></td>
+          <td>
+            <strong>드래그앤드롭 AI 워크플로우 빌더</strong> — 비개발자도 LLM 파이프라인 시각적 구성 가능. 에이전트·RAG 모두 지원.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://github.com/infiniflow/ragflow" target="_blank">RAGFlow</a>
+          </td>
+          <td><span class="star-badge">★ 70k+</span></td>
+          <td>
+            <strong>엔터프라이즈 RAG 인프라</strong> — 기업 지식베이스·컴플라이언스·연구 어시스턴트에 특화. 멀티소스 데이터 분석 워크플로우.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <a href="https://github.com/ollama/ollama" target="_blank">Ollama</a>
+          </td>
+          <td><span class="star-badge">★ 상위권</span></td>
+          <td>
+            <strong>로컬 LLM 실행 표준 CLI</strong> — Llama·Mistral·Gemma·DeepSeek 등 원커맨드 다운로드·실행·서빙. 개발자 로컬 AI 환경의 사실상 표준.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ⑦ 게임 인사이트 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🎮</span>
+      <h2>모바일 게임 업계 AI 활용 인사이트</h2>
+      <span class="section-desc">캐주얼 · 하이퍼캐주얼 · 미드코어 실무 적용</span>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-hot">HOT</span>
+        Sett, 게임 UA 완전 자동화 AI 에이전트 플랫폼으로 3,000만 달러 Series B 유치
+      </div>
+      <div class="news-source">출처: <a href="https://www.pocketgamer.biz/sett-raises-30m-to-scale-ai-driven-marketing-automation-platform/" target="_blank">PocketGamer.biz</a> / <a href="https://www.calcalistech.com/ctechnews/article/rjxbyqisze" target="_blank">CTech</a></div>
+      <div class="news-body">
+        Zynga·Playtika·Papaya 등 메이저 게임사를 고객으로 둔 이스라엘 스타트업 Sett가 Greenfield Partners 주도 Series B 3,000만 달러(총 누적 5,700만 달러)를 조달했다. Sett의 AI 에이전트는 플레이어 획득~성장 전 과정을 엔드투엔드로 자동화, UA 소재 제작 기간을 <strong>수 주→수 시간</strong>으로 단축하며 연간 수백만~수천만 달러의 비용을 절감시켜 준다.
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💼 이렇게 쓸 수 있어요</div>
+        Sett 또는 유사 플랫폼(Layer.ai 등)을 통해 소규모 팀도 AI 에이전트에게 UA 소재 제작·A/B 테스트·캠페인 최적화를 위임 가능 — 인력 없이 대형 스튜디오 수준의 크리에이티브 생산량 확보.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-new">NEW</span>
+        Unreal Engine 6 · Unity 2026에 Neural Asset Generation(NAG) 네이티브 통합
+      </div>
+      <div class="news-source">출처: <a href="https://thegww.com/how-ai-is-transforming-game-development-in-2026-from-npcs-to-fully-generated-worlds/" target="_blank">TheGWW.com</a> / <a href="https://www.q99studio.com/ai-game-development-2026/" target="_blank">Q99 Studio</a></div>
+      <div class="news-body">
+        2026년 주요 엔진이 NAG(Neural Asset Generation) 파이프라인을 네이티브로 탑재, 텍스트 설명만으로 PBR 텍스처·3D 환경을 초 단위로 생성 가능해졌다. NVIDIA GET3D·OpenAI Point-E 기반 기술로 게임용 3D 에셋을 수일→수분으로 단축. PCG도 "Semantic PCG"로 진화 — AI가 지형·생태계의 맥락을 이해하며 콘텐츠를 생성한다.
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💼 이렇게 쓸 수 있어요</div>
+        Unity 2026의 NAG 파이프라인으로 하이퍼캐주얼 게임 레벨 배경 에셋을 프롬프트 기반으로 대량 생성, 아티스트의 반복 작업 부담을 줄이고 빠른 A/B 테스트용 시각적 변형 확보.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-new">NEW</span>
+        AI 크리에이티브 자동화로 분기당 2,500개+ 소재 테스트 — 소규모팀도 대형사와 경쟁
+      </div>
+      <div class="news-source">출처: <a href="https://www.bigabid.com/mobile-gaming-trends-2026/" target="_blank">Bigabid · Mobile Gaming Trends 2026</a> / <a href="https://segwise.ai/blog/mobile-game-advertising-insights-best-practices" target="_blank">Segwise.ai</a></div>
+      <div class="news-body">
+        상위 광고주들은 2026년 분기당 2,400~2,600개 크리에이티브를 테스트. 생성형 AI가 시각·스토리 원본을 자동 제작하고 신경망이 오디언스별 감정 반응을 사전 예측한다. 전체 UA–리타게팅 풀펀넬 오케스트레이션 적용 시 사용자 LTV가 최대 20% 향상. AI 기반 이탈 예측 모델은 이탈 조짐을 보이는 유저에게 개인화 인센티브를 자동 발송한다.
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💼 이렇게 쓸 수 있어요</div>
+        Layer.ai·Ludo.ai 등 게임 특화 AI 크리에이티브 툴로 UA 소재 변형을 대량 생성하고, AI 이탈 예측 모델을 리텐션 캠페인에 연동해 소규모 팀에서도 풀펀넬 자동화 실현 가능.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-title">
+        <span class="label label-new">NEW</span>
+        Autodesk Wonder 3D, AAA급 3D 캐릭터·오브젝트 생성 AI 모델 출시
+      </div>
+      <div class="news-source">출처: <a href="https://adsknews.autodesk.com/en/news/autodesk-flow-studio-launches-wonder-3d-gen-ai-model-to-help-creators-make-3d-characters-and-objects-faster-and-easier/" target="_blank">Autodesk News</a></div>
+      <div class="news-body">
+        Autodesk Flow Studio가 Wonder 3D 생성 AI 모델을 출시, 창작자들이 3D 캐릭터 및 오브젝트를 훨씬 빠르고 쉽게 제작할 수 있도록 지원한다. 텍스트 또는 참조 이미지로부터 게임용 3D 에셋을 자동 생성하는 기능으로, 모바일 게임 아트 파이프라인의 병목을 해소할 잠재력이 크다.
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💼 이렇게 쓸 수 있어요</div>
+        미드코어 게임의 캐릭터 스킨·무기 등 에셋 변형을 Wonder 3D로 빠르게 프로토타이핑, 아티스트가 고부가 작업에 집중하도록 워크플로우 재설계.
+      </div>
+    </div>
+  </div>
+
+  <!-- 핵심 요약 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>핵심 요약 카드</h2>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="sc-title">🏆 오늘의 TOP 이슈</div>
+        <div class="sc-body">
+          xAI 2,300억 달러 기업가치 · Gemini Deep Think 벤치마크 13/16 1위 · Karpathy AutoResearch 700회 자율 실험 달성
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-title">🎮 게임 실무 포인트</div>
+        <div class="sc-body">
+          Sett $30M 조달로 UA 자동화 가속 · NAG 엔진 통합 · AI 크리에이티브 분기 2,500+ 테스트 시대
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-title">⭐ GitHub 주목 리포</div>
+        <div class="sc-body">
+          OpenClaw 210k+ (역대급 성장) · Langflow 140k · Open WebUI 124k+ · RAGFlow 70k+
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="sc-title">🤗 HF 트렌딩 포인트</div>
+        <div class="sc-body">
+          MEDPAI 의료영상 + Gemma 4 33B · SAM3+Qwen 분할 · OpenWorldLib 월드모델 프레임워크
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>🤖 AI 모닝 브리핑 — 2026년 4월 8일 (수) | 자동 생성 by Claude AI 전략 비서</p>
+    <p style="margin-top: 4px;">본 문서는 공개된 뉴스·소셜 미디어·연구 자료를 기반으로 작성되었습니다. 투자·법률 조언을 포함하지 않습니다.</p>
+  </div>
+
+</div>
+</body>
+</html>

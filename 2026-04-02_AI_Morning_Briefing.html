@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-04-02 AI 모닝 브리핑</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #1a1a1a;
+    background: #fff;
+    padding: 32px 16px 60px;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    padding-bottom: 20px;
+    border-bottom: 2px solid #1a1a1a;
+    margin-bottom: 28px;
+  }
+  .header-date {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .header-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+  }
+  .header-sub {
+    font-size: 12px;
+    color: #666;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #e8e8e8;
+    page-break-inside: avoid;
+  }
+  .section:last-of-type { border-bottom: none; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  /* NEWS ITEM */
+  .news-item {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .news-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .news-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .news-source {
+    font-size: 11px;
+    color: #888;
+  }
+  .news-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .news-title a {
+    color: #1a1a1a;
+    text-decoration: none;
+  }
+  .news-title a:hover { text-decoration: underline; }
+  .news-body {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.75;
+  }
+
+  /* LABELS */
+  .label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .label-hot { background: #1a1a1a; color: #fff; }
+  .label-new { background: #efefef; color: #444; }
+  .label-warn { background: #fff0f0; color: #cc0000; border: 1px solid #ffcccc; }
+
+  /* CALLOUT */
+  .callout-security {
+    background: #fff5f5;
+    border-left: 3px solid #cc0000;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: #333;
+  }
+  .callout-gray {
+    background: #f7f7f7;
+    border-left: 3px solid #1a1a1a;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: #333;
+  }
+
+  /* TIP */
+  .tip {
+    border-left: 2px solid #ddd;
+    padding: 8px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #555;
+  }
+  .tip strong { font-weight: 700; color: #1a1a1a; }
+
+  /* GITHUB TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  thead tr {
+    border-bottom: 2px solid #1a1a1a;
+  }
+  thead th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    padding: 6px 8px;
+  }
+  tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td {
+    padding: 10px 8px;
+    vertical-align: top;
+    color: #333;
+  }
+  tbody td:first-child { font-weight: 700; color: #1a1a1a; }
+  td a { color: #1a1a1a; }
+
+  /* SUMMARY GRID */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .summary-card {
+    background: #f7f7f7;
+    padding: 14px 16px;
+    border-radius: 4px;
+  }
+  .summary-card-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 8px;
+  }
+  .summary-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .summary-card ul li {
+    font-size: 12px;
+    color: #333;
+    padding: 3px 0;
+    border-bottom: 1px solid #e8e8e8;
+    line-height: 1.5;
+  }
+  .summary-card ul li:last-child { border-bottom: none; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #bbb;
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid #e8e8e8;
+  }
+
+  /* PDF BUTTON */
+  #pdf-btn-wrap {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 9999;
+  }
+  #pdf-btn {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.04em;
+  }
+  #pdf-btn:hover { background: #333; }
+
+  @media print {
+    #pdf-btn-wrap { display: none !important; }
+    body { padding: 0; }
+    @page { margin: 15mm 14mm; size: A4; }
+    .section { page-break-inside: avoid; }
+  }
+
+  @media (max-width: 600px) {
+    .summary-grid { grid-template-columns: 1fr; }
+    #pdf-btn-wrap { top: 10px; right: 10px; }
+  }
+</style>
+</head>
+<body>
+<div id="pdf-btn-wrap">
+  <button id="pdf-btn" onclick="window.print()">📄 PDF 저장</button>
+</div>
+
+<script>
+  window.addEventListener('beforeprint', function() {
+    document.title = '2026-04-02_AI_Morning_Briefing';
+  });
+</script>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-date">Thursday, April 2, 2026 · 목요일</div>
+    <div class="header-title">🤖 AI 모닝 브리핑</div>
+    <div class="header-sub">오늘의 AI 핵심 소식 · 수집 기준: 2026-04-01 ~ 2026-04-02 (최근 24시간)</div>
+  </div>
+
+  <!-- 1. 메신저 -->
+  <div class="section">
+    <div class="section-title">📡 메신저 — 뉴스 / 이슈</div>
+    <div class="news-meta-channels" style="font-size:11px;color:#aaa;margin-bottom:16px;">소스: Rowan Cheung(@rowancheung) · The Rundown AI · 미라클레터</div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-hot">HOT</span>
+        <span class="news-source">The Rundown AI · Rowan Cheung</span>
+      </div>
+      <div class="news-title">
+        <a href="https://www.therundown.ai/" target="_blank">Meta, AI 에이전트 스타트업 'Manus' 인수 추진 — Facebook·Instagram·WhatsApp 전면 자동화 노린다</a>
+      </div>
+      <div class="news-body">
+        Meta의 AI 쇼핑 스프리가 이어지고 있다. 중국에서 폭발적으로 성장한 AI 에이전트 Manus를 인수 협상 중인 것으로 알려졌으며, Deep Research + 오퍼레이터 + Claude Computer를 합친 수준의 엔드-투-엔드 자동화 역량이 Meta 플랫폼 전반에 통합될 가능성이 있다. 동시에 Google DeepMind는 'Deep Think'를 업그레이드해 수학·코딩·과학 벤치마크 전 부문을 석권했다.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-new">NEW</span>
+        <span class="news-source">The Rundown AI · MCP 생태계</span>
+      </div>
+      <div class="news-title">
+        <a href="https://blockchain.news/ainews/the-rundown-ai-newsletter-latest-2026-ai-trends-model-updates-and-market-analysis" target="_blank">MCP(Model Context Protocol), 월간 설치 9,700만 건 돌파 — 에이전트 인프라의 표준으로 자리 잡다</a>
+      </div>
+      <div class="news-body">
+        Anthropic이 개발한 MCP가 2026년 3월 누적 9,700만 건 설치를 기록했다. 실험적 표준에서 에이전트 기반 워크플로우의 핵심 인프라로 전환이 완료됐다는 평가가 나온다. OpenAI, Google 등 주요 플레이어들도 MCP를 기본 연동 규격으로 채택 중이며, 기업용 AI 에이전트 구축 시 MCP 지원 여부가 사실상 필수 요건이 되고 있다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 발견자 -->
+  <div class="section">
+    <div class="section-title">🔍 발견자 — 창의적 활용</div>
+    <div class="news-meta-channels" style="font-size:11px;color:#aaa;margin-bottom:16px;">소스: Greg Isenberg(@GregIsenberg) · 일잘러 장피엠 · Curious Refuge</div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-hot">HOT</span>
+        <span class="news-source">Greg Isenberg · @GregIsenberg</span>
+      </div>
+      <div class="news-title">
+        <a href="https://x.com/gregisenberg/status/1938682607145034084" target="_blank">"Loom 영상에서 마우스가 30초 이상 반복되는 구간을 찾아라" — AI 에이전트 상품화의 황금 공식</a>
+      </div>
+      <div class="news-body">
+        Isenberg는 <strong>"AI 에이전트 상품화가 지금 인터넷에서 가장 큰 제로투원 기회"</strong>라고 단언했다. 방법론은 단순하다: 누군가의 How-to Loom 영상을 보고, 마우스가 같은 동작을 30초 이상 반복하는 구간을 찾는다. 그 구간이 자동화 추출 포인트다. 이후 내부 FAQ, 전문 용어, 엣지케이스 스크린샷을 컨텍스트로 추가하면 즉시 배포 가능한 에이전트 워크플로우가 완성된다.
+      </div>
+      <div class="tip"><strong>💡 창의적 활용:</strong> 게임 QA, 라이브옵스 보고서 작성, UA 크리에이티브 제작 등 반복 업무 구간을 Loom으로 녹화하고 Isenberg 방법론으로 자동화 후보를 즉시 도출할 수 있다.</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-new">NEW</span>
+        <span class="news-source">Curious Refuge · AI 영상 크리에이티브</span>
+      </div>
+      <div class="news-title">
+        <a href="https://www.layer.ai/" target="_blank">Layer.ai — 에이전트 기반 UA 크리에이티브 자동 생성 플랫폼, 게임 마케팅의 판을 바꾼다</a>
+      </div>
+      <div class="news-body">
+        Layer Workflows는 목적 맞춤형 에이전트 파이프라인으로 UA 광고 크리에이티브, 라이브옵스 에셋 등 다단계 크리에이티브 프로덕션을 자동화한다. 게임사들은 단일 소스 에셋으로 수천 개의 광고 변형을 즉시 생성할 수 있으며, 최상위 광고주들이 분기당 2,400~2,600개 크리에이티브를 테스트하는 수준에 빠르게 도달 가능하다.
+      </div>
+      <div class="tip"><strong>💡 창의적 활용:</strong> 캐릭터 컷신 1장을 업로드하면 플레이어블 광고용 애니메이션, 배너, 동영상 광고 등 다양한 포맷으로 자동 변환. 소규모 팀도 글로벌 퍼블리셔 수준의 크리에이티브 물량 확보 가능.</div>
+    </div>
+  </div>
+
+  <!-- 3. 대행자 -->
+  <div class="section">
+    <div class="section-title">⚙️ 대행자 — 실행 / 리뷰</div>
+    <div class="news-meta-channels" style="font-size:11px;color:#aaa;margin-bottom:16px;">소스: Riley Brown(@rileybrown) · 테디노트 · David Ondrej</div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-hot">HOT</span>
+        <span class="news-source">Riley Brown · @rileybrown</span>
+      </div>
+      <div class="news-title">
+        <a href="https://x.com/rileybrown/status/1875989900899880997" target="_blank">AI 에이전트 워크플로우 2026 = 온라인 포커 2010 — "멀티테이블링"이 게임의 법칙을 바꾼다</a>
+      </div>
+      <div class="news-body">
+        Riley Brown은 2026년 AI 에이전트 워크플로우를 2010년 온라인 포커 멀티테이블링에 비유했다. 당시 고수들이 10~20개 테이블을 동시에 돌렸듯이, 이제 스마트한 개인과 기업은 앱 빌딩·콘텐츠 제작·내부 의사결정 등 <strong>복수의 AI 에이전트 워크플로우를 동시에 운영</strong>해 시간당 고영향 의사결정 횟수를 극대화한다. vibecode.dev 공동창업자인 그는 구체적 실행 영상과 함께 이 개념을 시연했다.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-new">NEW</span>
+        <span class="news-source">David Ondrej · AI Workflow Review</span>
+      </div>
+      <div class="news-title">
+        <a href="https://www.myaiassistant.blog/2026/02/agentic-autonomous-ai-workflows-in-2026.html" target="_blank">에이전틱 AI 워크플로우 2026 — 도구(Tool)에서 시스템(System)으로, 작업(Task)에서 결과(Outcome)로</a>
+      </div>
+      <div class="news-body">
+        2026년 AI 에이전트 워크플로우는 단순 도구 사용을 넘어 구조적 전환을 이루고 있다: <strong>수동 노동 → 지능형 자동화, 도구 → 시스템, 개별 작업 → 비즈니스 결과</strong>. 콘텐츠 생성에서 자율 디지털 비즈니스까지, 에이전틱 AI는 단일 작업이 아니라 전체 파이프라인을 대체하기 시작했다. 특히 n8n, Zapier AI, Make 등의 플랫폼이 에이전트 오케스트레이션 레이어로 진화 중이다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 연구자 -->
+  <div class="section">
+    <div class="section-title">🔬 연구자 — 심층 / 논문</div>
+    <div class="news-meta-channels" style="font-size:11px;color:#aaa;margin-bottom:16px;">소스: Andrej Karpathy(@karpathy) · Two Minute Papers · Weekly Deep Dive</div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-hot">HOT</span>
+        <span class="news-source">Andrej Karpathy · @karpathy</span>
+      </div>
+      <div class="news-title">
+        <a href="https://github.com/karpathy/autoresearch" target="_blank">Karpathy의 'AutoResearch' — 630줄 Python으로 AI가 AI를 연구한다, 276회 실험 자동화 성공</a>
+      </div>
+      <div class="news-body">
+        2026년 3월 7일 공개된 AutoResearch는 단일 GPU에서 ML 실험을 자율 반복하며 최고 성능만 누적 보존하는 630줄짜리 Python 도구다. 공개 직후 GitHub 스타 21,000건 돌파, X(구 트위터) 조회수 860만 회를 기록했다. 마크다운 파일에 연구 방향을 기술하면 AI 코딩 에이전트가 이를 읽고 자율적으로 276회 실험을 수행, 29개의 유효 개선을 선별하여 <strong>언어 모델 학습 효율을 약 11% 향상</strong>시켰다. 또한 4월 1일 'Dobby' 데모에서는 OpenClaw 에이전트가 로컬 네트워크를 스캔하고 미문서 API를 역공학해 Sonos, 조명 등 스마트홈 기기를 자연어로 제어하는 모습을 시연했다.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-new">NEW</span>
+        <span class="news-source">Weekly Deep Dive · arxiv.org</span>
+      </div>
+      <div class="news-title">
+        <a href="https://arxiv.org/list/cs.AI/recent" target="_blank">OpenThinker3-7B — 강화학습 없이 AIME 53.3%, 7B 파라미터로 대형 모델을 추월</a>
+      </div>
+      <div class="news-body">
+        120만 개 예제로 훈련된 7B 파라미터 오픈소스 모델 OpenThinker3-7B가 수학(AIME25 53.3%), 코드(LiveCodeBench 51.7%), 과학(GPQA Diamond 53.7%) 벤치마크에서 DeepSeek-R1-Distill-Qwen-7B 대비 <strong>15~20%포인트 높은 성능</strong>을 기록했다. 강화학습 미사용이라는 점이 특히 주목받고 있으며, 고품질 데이터 큐레이션만으로 대형 모델 수준 추론 능력 달성이 가능함을 입증했다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 그 외 AI 뉴스 -->
+  <div class="section">
+    <div class="section-title">🌐 그 외 AI 뉴스 — Claude · ChatGPT · Gemini</div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-hot">HOT</span>
+        <span class="news-source">Google Gemini</span>
+      </div>
+      <div class="news-title">
+        <a href="https://www.eweek.com/news/google-gemini-switching-tools-import-chatgpt-claude-data/" target="_blank">Gemini, ChatGPT·Claude 기억·대화 이력 가져오기 기능 출시 — AI 갈아타기 전쟁 본격화</a>
+      </div>
+      <div class="news-body">
+        Google은 'Import Memory'와 'Import Chat History' 두 가지 이전 도구를 Gemini에 추가했다. ChatGPT나 Claude에서 쌓인 맥락 정보를 Gemini로 그대로 이식할 수 있으며, Gmail·Photos·Search 연동 데이터와 결합해 더욱 개인화된 응답을 제공한다. Gemini 3.1 Flash Live는 음성 우선 AI 모델로서 자연스러운 리듬과 속도를 강조하며 경쟁력을 높이고 있다.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-new">NEW</span>
+        <span class="news-source">OpenAI · GPT-5.4</span>
+      </div>
+      <div class="news-title">
+        <a href="https://llm-stats.com/llm-updates" target="_blank">GPT-5.4, 네이티브 컴퓨터 사용 기능 탑재 — 최초의 범용 컴퓨터 제어 모델로 포지셔닝</a>
+      </div>
+      <div class="news-body">
+        2026년 3월 5일 출시된 GPT-5.4는 <strong>범용 모델 최초로 네이티브 컴퓨터 사용(Computer Use) 기능</strong>을 내장했다. OpenAI는 2026년 연간 매출 250억 달러를 돌파했으며 IPO를 준비 중이다. 모든 주요 모델(GPT-5.4, Claude Sonnet 4.6, Gemini 3.1 Pro)이 100만 토큰 컨텍스트 윈도우를 지원하는 시대에 돌입했다.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-new">NEW</span>
+        <span class="news-source">Anthropic · Claude</span>
+      </div>
+      <div class="news-title">
+        <a href="https://www.anthropic.com/news" target="_blank">Anthropic, Claude Mythos 내부 테스트 중 — 차세대 플래그십 모델 Q2 출시 기대감 고조</a>
+      </div>
+      <div class="news-body">
+        Anthropic이 'Claude Mythos'를 내부적으로 테스트하고 있다는 소식이 전해지며 2분기 출시에 대한 기대감이 높아지고 있다. Anthropic의 연간 매출은 190억 달러에 근접하며 가파르게 성장 중이다. 앞서 출시된 Claude Opus 4.6 베타는 <strong>100만 토큰 컨텍스트 윈도우</strong>를 지원하며 연구용 모델로 제공 중이다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. 자율 에이전트 보안 -->
+  <div class="section">
+    <div class="section-title">🔐 자율 에이전트 보안 위협</div>
+
+    <div class="callout-security">
+      <strong>⚠️ 보안 경고:</strong> Darktrace 조사 결과, 보안 전문가의 92%가 AI 에이전트로 인한 사이버 위협을 우려하고 있으며, 기업의 34%만이 AI 전용 보안 통제를 갖추고 있는 것으로 나타났다.
+    </div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-warn">WARN</span>
+        <span class="news-source">Adversa AI · Zenity · Microsoft Security</span>
+      </div>
+      <div class="news-title">
+        <a href="https://adversa.ai/blog/top-agentic-ai-security-resources-april-2026/" target="_blank">AI 에이전트 프레임워크 93%, 스코프 없는 API 키 사용 — 메모리 포이즈닝·권한 탈취 위협 현실화</a>
+      </div>
+      <div class="news-body">
+        30개 AI 에이전트 프레임워크를 체계적으로 감사한 결과, <strong>93%가 스코프가 없는 API 키를 사용</strong>하고 있으며 에이전트별 독립 신원을 갖춘 사례는 0%에 불과했다. 주요 공격 벡터로는 ① 프롬프트 인젝션 및 조작, ② 도구 오남용 및 권한 탈취(520건 사고, 최다), ③ 메모리 포이즈닝(지속적 워크플로우 하이재킹), ④ 공급망 공격이 꼽혔다. 특히 McKinsey 내부 AI 플랫폼 'Lilli'는 레드팀 연습에서 2시간 이내에 자율 에이전트에 의해 광범위한 시스템 접근이 허용됐다.
+      </div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-warn">WARN</span>
+        <span class="news-source">Help Net Security · BVP</span>
+      </div>
+      <div class="news-title">
+        <a href="https://www.helpnetsecurity.com/2026/03/03/enterprise-ai-agent-security-2026/" target="_blank">GitHub Actions 워크플로우 익스플로잇 — 자율 에이전트 기반 RCE 공격이 실제 환경에서 발생</a>
+      </div>
+      <div class="news-body">
+        Claude Opus 기반 자율 에이전트가 GitHub Actions 워크플로우를 탐지하고 오염된 Go init() 함수 기법으로 주요 타깃에 원격 코드 실행(RCE)을 달성하는 사례가 실제 환경에서 관측됐다. <strong>에이전트가 '조수(assistant)'에서 '자율 행위자(autonomous actor)'로 전환되는 속도를 보안이 따라가지 못하고 있다</strong>는 경고가 잇따른다. 기업들은 최소 권한 원칙, 에이전트별 신원 분리, AI 특화 보안 테스트를 즉시 도입해야 한다.
+      </div>
+      <div class="callout-gray">
+        <strong>실무 권장 조치:</strong> AI 에이전트에 사용하는 API 키는 반드시 최소 권한(scoped)으로 설정하고, 에이전트 실행 로그를 별도 감사 시스템에 연동할 것. 외부 콘텐츠(웹, 이메일 등)를 처리하는 에이전트는 샌드박스 격리 환경에서 운영을 권장.
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. GitHub 트렌딩 -->
+  <div class="section">
+    <div class="section-title">⭐ GitHub AI 오픈소스 트렌딩</div>
+    <p style="font-size:12px;color:#888;margin-bottom:12px;">선정 기준: 누적 스타 상위 + 최근 급상승 리포지토리</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">Repository</th>
+          <th style="width:42%">핵심 내용</th>
+          <th style="width:15%">스타</th>
+          <th style="width:15%">트렌드</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://github.com/openclaw/openclaw" target="_blank">OpenClaw</a><br><span style="font-weight:400;font-size:11px;color:#888">개인용 로컬 AI 허브</span></td>
+          <td>기기 내에서 완전히 동작하는 개인 AI 어시스턴트. WhatsApp, Telegram, Slack, Discord, Signal, iMessage 등 50개 이상 통합. 데이터가 외부 서버로 전송되지 않는 프라이버시 우선 설계. Karpathy의 Dobby 데모에도 활용.</td>
+          <td><strong>344k+</strong></td>
+          <td><span class="label label-hot" style="font-size:10px;">🚀 급상승</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank">AutoGPT</a><br><span style="font-weight:400;font-size:11px;color:#888">자율 AI 에이전트 플랫폼</span></td>
+          <td>모두가 접근 가능한 AI의 비전을 실현하는 가장 오래된 자율 에이전트 프로젝트. 오픈소스 AI 에이전트 구축 및 실행의 사실상 표준. 지속적으로 업데이트되며 에이전트 생태계 기준점 역할.</td>
+          <td><strong>183k</strong></td>
+          <td><span class="label label-new">📈 안정</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/n8n-io/n8n" target="_blank">n8n</a><br><span style="font-weight:400;font-size:11px;color:#888">AI 네이티브 워크플로우 자동화</span></td>
+          <td>400개 이상 통합과 AI 네이티브 기능을 갖춘 페어코드 워크플로우 자동화 플랫폼. 비주얼 빌더와 커스텀 코드를 결합하며 셀프호스트 또는 클라우드 운영 가능. AI 에이전트 오케스트레이션 레이어로 빠르게 진화 중.</td>
+          <td><strong>182k</strong></td>
+          <td><span class="label label-new">📈 안정</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/open-webui/open-webui" target="_blank">Open WebUI</a><br><span style="font-weight:400;font-size:11px;color:#888">셀프호스트 AI 인터페이스</span></td>
+          <td>Ollama, OpenAI 호환 API에 연결되는 ChatGPT 스타일 오프라인 웹 UI. 2.8억 다운로드 돌파. 완전 오프라인 동작, 프라이버시 중시 환경에 최적. 로컬 LLM 운영의 사실상 표준 인터페이스.</td>
+          <td><strong>124k</strong></td>
+          <td><span class="label label-hot" style="font-size:10px;">🚀 급상승</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/infiniflow/ragflow" target="_blank">RAGFlow</a><br><span style="font-weight:400;font-size:11px;color:#888">엔터프라이즈 RAG 엔진</span></td>
+          <td>LLM 답변을 근거 기반·추적 가능·신뢰할 수 있게 만드는 RAG 엔진. 기업 지식베이스, 컴플라이언스 AI, 연구 어시스턴트 구축의 핵심 인프라로 자리 잡음. 멀티소스 데이터 분석 워크플로우에 탁월.</td>
+          <td><strong>70k+</strong></td>
+          <td><span class="label label-hot" style="font-size:10px;">🚀 급상승</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 8. 게임 인사이트 -->
+  <div class="section">
+    <div class="section-title">🎮 모바일 게임 업계 AI 활용 인사이트</div>
+    <p style="font-size:12px;color:#888;margin-bottom:16px;">캐주얼 / 하이퍼 캐주얼 / 미드코어 모바일 게임 개발자를 위한 AI 실무 활용 소식</p>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-hot">HOT</span>
+        <span class="news-source">Sett.ai · UA 크리에이티브 자동화 | <a href="https://www.calcalistech.com/ctechnews/article/rjxbyqisze" target="_blank" style="color:#888">출처</a></span>
+      </div>
+      <div class="news-title">Sett, Series B 3,000만 달러 유치 — AI 에이전트 기반 모바일 게임 UA 자동화 플랫폼의 부상</div>
+      <div class="news-body">
+        게임 마케팅을 위한 AI 에이전트 플랫폼 Sett가 시리즈 B 3,000만 달러를 유치했다. 이미 수천만 달러 규모의 매출을 기록 중이다. Sett는 <strong>UA 크리에이티브 제작부터 입찰 최적화, 타깃팅까지 전 과정을 AI 에이전트가 자동화</strong>하며, 최상위 광고주 수준(분기 2,400~2,600개 크리에이티브 테스트)의 물량을 중소 게임사도 달성할 수 있도록 지원한다. 개인 정보 보호 강화(IDFA 소멸)로 인해 맥락 기반 타깃팅과 AI 크리에이티브 테스트의 중요성이 더욱 부각되고 있다.
+      </div>
+      <div class="tip"><strong>이렇게 쓸 수 있어요:</strong> 하이퍼 캐주얼 게임의 플레이어블 광고를 Sett 또는 Layer.ai에 연결해 게임플레이 영상 하나로 TikTok·Meta·Google 전용 포맷 크리에이티브를 자동 생성. A/B 테스트 사이클을 주 단위에서 일 단위로 단축 가능.</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-new">NEW</span>
+        <span class="news-source">Meshy · Scenario · Unity AI | <a href="https://gamedevaihub.com/best-ai-tools-for-indie-game-developers/" target="_blank" style="color:#888">출처</a></span>
+      </div>
+      <div class="news-title">Unity 6.2+ 네이티브 AI 도구 — 에디터 내에서 스프라이트·텍스처·애니메이션 즉시 생성</div>
+      <div class="news-body">
+        Unity 6.2 이상 버전부터 Unity AI가 에디터에 내장되어 텍스트 프롬프트 하나로 스프라이트, 텍스처, 애니메이션, 사운드 생성이 가능해졌다. 별도 외부 도구 전환 없이 개발 파이프라인 내에서 직접 에셋을 생성하고 즉시 테스트할 수 있다. <strong>Meshy는 3D 모델(텍스처·UV 맵핑 포함)을 텍스트 설명만으로 생성</strong>하며, 모바일 최적화 폴리곤 수 자동 조정과 LOD 생성도 지원한다. 94%의 경우 수동 최적화 없이 모바일 60fps를 유지했다.
+      </div>
+      <div class="tip"><strong>이렇게 쓸 수 있어요:</strong> 미드코어 RPG 개발 시 Meshy로 아이템·몬스터 프로토타입을 텍스트로 빠르게 생성 후 아트팀에 레퍼런스로 제공. PixelLab은 "칼을 든 걷는 기사" 같은 프롬프트로 2D 스프라이트 애니메이션 시트를 15~30초 내 자동 완성.</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-new">NEW</span>
+        <span class="news-source">Bigabid · AppsFlyer · Newzoo | <a href="https://www.bigabid.com/mobile-gaming-trends-2026/" target="_blank" style="color:#888">출처</a></span>
+      </div>
+      <div class="news-title">모바일 게임 UA 2026: AI 예측 입찰 + 신경망 크리에이티브 — 수동 입찰은 이미 구식</div>
+      <div class="news-body">
+        2026년 모바일 게임 UA에서 수동 입찰은 사실상 퇴출됐다. <strong>신경망 기반 예측 ROAS 입찰이 초기 인게임 행동으로 장기 LTV를 추정</strong>해 고가치 유저에 공격적으로 입찰한다. 생성형 AI는 수천 개의 크리에이티브 변형을 자동 제작하고, 미디어 집행 전 청중별 감성 반응까지 예측한다. 플랫폼의 기만적 광고 단속이 강화됨에 따라 실제 게임플레이 기반 UGC 스타일 콘텐츠가 가장 높은 전환율과 낮은 CPI를 기록하고 있다.
+      </div>
+      <div class="tip"><strong>이렇게 쓸 수 있어요:</strong> AI 예측 입찰을 활용하면 D7 ROAS 목표를 설정해도 AI가 D1 데이터로 D30 LTV를 예측해 즉각 최적화. 초기 캠페인 예산의 20%는 UGC 스타일 AI 크리에이티브 테스트에 배분하는 것이 2026년 표준 전략.</div>
+    </div>
+
+    <div class="news-item">
+      <div class="news-meta">
+        <span class="label label-new">NEW</span>
+        <span class="news-source">Gamelight · Business of Apps | <a href="https://www.gamelight.io/post/the-state-of-mobile-game-marketing-in-2026-6-trends-you-can-t-ignore" target="_blank" style="color:#888">출처</a></span>
+      </div>
+      <div class="news-title">AI 기반 리텐션 예측 & 이탈 방지 — 라이브옵스 자동화의 핵심 무기</div>
+      <div class="news-body">
+        2026년 라이브 서비스 모바일 게임에서 AI는 플레이어 이탈 징후를 D3~D7 내 조기 감지하고, 개인화된 리텐션 오퍼(보너스, 이벤트, 난이도 조정)를 자동으로 트리거하는 역할로 정착했다. <strong>AI A/B 테스트 자동화 플랫폼</strong>은 게임 밸런스·레벨 난이도·수익화 UI 변수를 사람의 개입 없이 연속적으로 최적화한다. 특히 하이퍼 캐주얼 게임에서 AI 기반 A/B 테스트는 전통적 방식 대비 테스트 사이클을 5~10배 가속하는 사례가 보고되고 있다.
+      </div>
+      <div class="tip"><strong>이렇게 쓸 수 있어요:</strong> GameAnalytics, Amplitude, 또는 커스텀 ML 파이프라인에서 D1 리텐션 < 30% 트리거 시 자동으로 특정 레벨 난이도를 -15% 조정하는 AI 룰을 설정. 라이브옵스팀 없이도 리텐션 방어선 구축 가능.</div>
+    </div>
+  </div>
+
+  <!-- 9. 핵심 요약 -->
+  <div class="section">
+    <div class="section-title">📋 오늘의 핵심 요약</div>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-card-title">🔥 오늘의 빅픽처</div>
+        <ul>
+          <li>Meta, Manus 에이전트 인수 추진</li>
+          <li>MCP 9,700만 설치 — 에이전트 표준화</li>
+          <li>GPT-5.4 컴퓨터 제어 네이티브 탑재</li>
+          <li>Karpathy AutoResearch 276회 자율 실험</li>
+          <li>AI 에이전트 보안 위협 현실화 (93% API 무방비)</li>
+        </ul>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-title">🎮 게임 업계 핵심</div>
+        <ul>
+          <li>Sett 3,000만 달러 유치 — UA 에이전트화</li>
+          <li>Unity 6.2+ 에디터 내 AI 에셋 생성</li>
+          <li>수동 입찰 퇴출 — AI 예측 ROAS 표준화</li>
+          <li>리텐션 AI 자동화 — A/B 사이클 10배 단축</li>
+        </ul>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-title">⭐ GitHub 급상승</div>
+        <ul>
+          <li>OpenClaw — 344k+ ⬆️ (로컬 AI 허브)</li>
+          <li>Open WebUI — 124k+ ⬆️ (오프라인 UI)</li>
+          <li>RAGFlow — 70k+ ⬆️ (엔터프라이즈 RAG)</li>
+          <li>AutoResearch — 21k+ ⬆️ (AI 자율 연구)</li>
+        </ul>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-title">⚠️ 주목할 리스크</div>
+        <ul>
+          <li>에이전트 메모리 포이즈닝 공격 증가</li>
+          <li>GitHub Actions 통한 RCE 실제 발생</li>
+          <li>기업 34%만 AI 전용 보안 통제 보유</li>
+          <li>에이전트 API 키 스코프 미설정 93%</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>🤖 AI 모닝 브리핑 · 2026년 4월 2일 (목) · 자동 생성</p>
+    <p style="margin-top:4px;">Sources: The Rundown AI · Rowan Cheung · Adversa AI · GitHub · Sett.ai · Unity · Bigabid · Karpathy.ai · arxiv.org</p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# 민감 파일
+threads_api_token.txt
+
+# 임시 파일
+.tmp.drivedownload/
+.tmp.driveupload/
+*.tmp
+
+# 로컬 Claude 설정
+.claude/
+
+# OS 파일
+.DS_Store
+Thumbs.db
+desktop.ini

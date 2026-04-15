@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-04-09 AI 모닝 브리핑</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', Arial, sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+    /* Header */
+    .header {
+      border-bottom: 2px solid #1a1a1a;
+      padding-bottom: 18px;
+      margin-bottom: 32px;
+    }
+    .header .date-label {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .header .subtitle {
+      font-size: 13px;
+      color: #555;
+      margin-top: 6px;
+    }
+    /* Section */
+    .section {
+      margin-bottom: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #e8e8e8;
+      page-break-inside: avoid;
+    }
+    .section:last-child { border-bottom: none; }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 20px;
+    }
+    /* News items */
+    .news-item {
+      margin-bottom: 28px;
+    }
+    .news-item:last-child { margin-bottom: 0; }
+    .news-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .news-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .news-title a {
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+    .news-title a:hover { text-decoration: underline; }
+    .news-source {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+    .news-body {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.7;
+    }
+    /* Labels */
+    .label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .label-hot { background: #1a1a1a; color: #fff; }
+    .label-new { background: #efefef; color: #333; }
+    .label-warn { background: #fff0f0; color: #c0392b; }
+    /* Tip */
+    .tip {
+      margin-top: 10px;
+      padding-left: 14px;
+      border-left: 2px solid #ddd;
+      font-size: 13px;
+      color: #444;
+      line-height: 1.6;
+    }
+    .tip strong { font-weight: 700; }
+    /* Callout */
+    .callout {
+      background: #f7f7f7;
+      border-left: 3px solid #1a1a1a;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #222;
+      line-height: 1.6;
+    }
+    .callout-warn {
+      background: #fff5f5;
+      border-left: 3px solid #c0392b;
+    }
+    /* GitHub repos table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    thead th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #888;
+      padding: 8px 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    tbody td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #f0f0f0;
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody td a { color: #1a1a1a; }
+    /* Summary cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .summary-card {
+      background: #f7f7f7;
+      padding: 16px;
+      border-radius: 4px;
+    }
+    .summary-card .card-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #888;
+      margin-bottom: 6px;
+    }
+    .summary-card .card-content {
+      font-size: 13px;
+      color: #222;
+      line-height: 1.6;
+    }
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: #e8e8e8;
+      margin: 22px 0;
+    }
+    /* Footer */
+    .footer {
+      margin-top: 50px;
+      font-size: 12px;
+      color: #aaa;
+      text-align: center;
+      border-top: 1px solid #e8e8e8;
+      padding-top: 20px;
+    }
+    /* PDF Button */
+    #pdf-btn-wrap {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 9999;
+    }
+    #pdf-btn {
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', Arial, sans-serif;
+    }
+    #pdf-btn:hover { background: #333; }
+    /* Print */
+    @media print {
+      #pdf-btn-wrap { display: none !important; }
+      @page { margin: 15mm 14mm; size: A4; }
+      .section { page-break-inside: avoid; }
+      body { font-size: 13px; }
+      .container { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="pdf-btn-wrap">
+  <button id="pdf-btn" onclick="window.print()">📄 PDF 저장</button>
+</div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="date-label">Thursday, April 9, 2026</div>
+    <h1>🤖 AI 모닝 브리핑</h1>
+    <div class="subtitle">매일 아침 핵심 AI 소식을 정리합니다 — AI 전략 비서 자동 생성</div>
+  </div>
+
+  <!-- ① 메신저 -->
+  <div class="section">
+    <div class="section-title">📡 메신저 — 뉴스·이슈 (Rowan Cheung · The Rundown AI)</div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-hot">HOT</span>
+        <div class="news-title">
+          <a href="https://x.com/rowancheung" target="_blank">Rowan Cheung, 마이크로소프트 AI 전략 공개 분석</a>
+        </div>
+      </div>
+      <div class="news-source">출처: @rowancheung (X/Twitter) · LinkedIn</div>
+      <div class="news-body">
+        Rowan Cheung는 마이크로소프트가 공개한 차기 AI 베팅 전략을 심층 분석하며, 2026년 AI 채용 및 에이전트 인프라 투자 방향을 소개했다. Forbes 30 Under 30(2026)에 선정된 The Rundown AI 창립자는 200만+ 구독자를 보유한 뉴스레터를 통해 AI 툴 활용법과 인사이트를 매일 5분 요약으로 제공 중이다.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-new">NEW</span>
+        <div class="news-title">
+          <a href="https://www.therundown.ai/" target="_blank">The Rundown AI: AI 통화 메모 자동화 & 최신 도구 소개</a>
+        </div>
+      </div>
+      <div class="news-source">출처: The Rundown AI Newsletter · 2026.04.07</div>
+      <div class="news-body">
+        The Rundown AI의 최신 이슈에서는 <strong>전화 통화 중 AI가 자동으로 노트를 작성하는 도구</strong>와 함께 일상 업무 자동화 사례를 소개했다. 전 세계 200만+ 독자, 하루 10,000명 이상 신규 구독자를 확보하며 AI 미디어 분야 1위를 유지 중이다.
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 발견자 -->
+  <div class="section">
+    <div class="section-title">💡 발견자 — 창의적 활용 (Greg Isenberg · 일잘러 장피엠)</div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-hot">HOT</span>
+        <div class="news-title">
+          <a href="https://x.com/gregisenberg/status/2039421756457484432" target="_blank">Greg Isenberg: "Ambient Business" 시대의 도래</a>
+        </div>
+      </div>
+      <div class="news-source">출처: @GregIsenberg (X/Twitter) · April 2026</div>
+      <div class="news-body">
+        Greg Isenberg은 AI 에이전트가 시장을 모니터링하고, 고객을 응대하고, 의사결정을 실행하는 <strong>"주변형 비즈니스(Ambient Business)"</strong> 개념을 제시했다. 사람이 며칠에 한 번만 체크인하면 되는 연 7~8자리 수익 비즈니스가 현실화 직전이라고 강조했다. 2026년은 SaaS와 에이전트가 완전히 합쳐지는 원년이 될 것이며, 적응 못 하는 제품은 인수합병되거나 소멸할 것이라고 경고했다.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-new">NEW</span>
+        <div class="news-title">
+          <a href="https://x.com/gregisenberg/status/2006382073418752250" target="_blank">Greg Isenberg: "2026년, 스타트업 창업 최적기 20가지 이유"</a>
+        </div>
+      </div>
+      <div class="news-source">출처: @GregIsenberg (X/Twitter)</div>
+      <div class="news-body">
+        Late Checkout CEO이자 Reddit·TikTok 전 어드바이저인 Isenberg가 30년 만에 가장 좋은 창업 타이밍임을 역설했다. 하드웨어 스마트화, AI-first SaaS 구축 플레이북(35단계)을 무료 공개하며 $10K MRR 달성 실행 로드맵을 제시했다. 그의 Startup Ideas Podcast는 주 2회 무료 아이디어를 공유 중이다.
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 대행자 -->
+  <div class="section">
+    <div class="section-title">⚙️ 대행자 — 실행·리뷰 (Riley Brown · David Ondrej · 테디노트)</div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-hot">HOT</span>
+        <div class="news-title">
+          <a href="https://x.com/rileybrown_ai/status/1948846549913796650" target="_blank">Riley Brown: "Claude Code는 세계 최고의 코딩 + 범용 에이전트"</a>
+        </div>
+      </div>
+      <div class="news-source">출처: @rileybrown_ai (X/Twitter) · 2026.04</div>
+      <div class="news-body">
+        Riley Brown이 Claude Code를 코딩 에이전트뿐 아니라 리서치·콘텐츠 생성·웹앱 배포까지 가능한 범용 에이전트로 활용하는 방법을 상세히 공유했다. Obsidian, Vercel, GitHub, Firebase와의 연동 워크플로우까지 실연했다. AI 영상 편집 에이전트 시대를 예고하며 <strong>"모든 영상을 촬영해 두라"</strong>고 조언했다.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-new">NEW</span>
+        <div class="news-title">
+          <a href="https://x.com/rileybrown_ai/status/1941524123525533750" target="_blank">Riley Brown: n8n 에이전트가 다른 에이전트에게 업무 위임하는 멀티 에이전트 구조 시연</a>
+        </div>
+      </div>
+      <div class="news-source">출처: @rileybrown_ai (X/Twitter)</div>
+      <div class="news-body">
+        n8n 기반 마케팅 에이전트가 하위 에이전트들에게 태스크를 분배하는 <strong>계층형 멀티 에이전트 워크플로우</strong>를 공개했다. Chief Marketing Agent가 리서치·크리에이티브 생성·최적화를 각 에이전트에 위임하며 Vibe Coded 앱 인터페이스로 통제하는 구조다.
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 연구자 -->
+  <div class="section">
+    <div class="section-title">🔬 연구자 — 심층·논문 (Andrej Karpathy · Two Minute Papers)</div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-hot">HOT</span>
+        <div class="news-title">
+          <a href="https://github.com/karpathy/autoresearch" target="_blank">Karpathy AutoResearch: AI가 스스로 AI를 연구한다 — 630줄로 100개 실험</a>
+        </div>
+      </div>
+      <div class="news-source">출처: GitHub karpathy/autoresearch · VentureBeat · The New Stack</div>
+      <div class="news-body">
+        Andrej Karpathy가 공개한 <strong>autoresearch</strong>는 630줄의 Python 스크립트로, AI 에이전트가 스스로 실험 설계→실행→결과 해석→다음 실험 반복을 무한 루프로 수행한다. 2일간 700개 실험을 자율 실행해 LLM 훈련 속도를 11% 향상시키는 20가지 최적화 기법을 발견했다. GitHub 스타 53.5K(+7.4K 포크)를 기록하며 MacOS Silicon 등 다양한 플랫폼 포크도 빠르게 생겨나고 있다.
+      </div>
+      <div class="tip">
+        <strong>⭐ 핵심:</strong> 시간당 약 12개 실험 자동 수행. 하룻밤에 100개 실험이 가능해져 AI 연구의 패러다임이 바뀌고 있다.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-new">NEW</span>
+        <div class="news-title">
+          <a href="https://medium.com/neuralnotions/andrej-karpathy-stopped-using-ai-to-write-code-hes-using-it-to-build-a-second-brain-instead-cddceadc5df5" target="_blank">Karpathy: "AI로 코드보다 지식을 조직한다" — LLM 기반 위키 400,000 단어 자동 생성</a>
+        </div>
+      </div>
+      <div class="news-source">출처: @karpathy (X) · Medium Neural Notions · 2026.04.03</div>
+      <div class="news-body">
+        Karpathy가 원자료 폴더를 LLM에 연결해 100개 기사·40만 단어 규모의 <strong>자동 인터링크 위키</strong>를 구축하는 방법을 공개했다. AI를 코드 생성기가 아닌 <strong>지식 조직 인프라</strong>로 재정의하는 새로운 활용 관점이다.
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ 그 외 AI 뉴스 -->
+  <div class="section">
+    <div class="section-title">📰 그 외 AI 뉴스 — Claude · ChatGPT · Gemini</div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-hot">HOT</span>
+        <div class="news-title">
+          <a href="https://transformer-circuits.pub/2026/emotions/index.html" target="_blank">Anthropic 연구: Claude 내부에 171개 "기능적 감정 벡터" 발견</a>
+        </div>
+      </div>
+      <div class="news-source">출처: Anthropic Research · transformer-circuits.pub · 2026.04</div>
+      <div class="news-body">
+        Anthropic 해석가능성 팀이 Claude Sonnet 4.5 내부에서 <strong>171개의 감정 관련 신경 표현(벡터)</strong>을 발견했다. 이 표현들은 실제로 모델 행동에 영향을 미치는 "기능적 감정"으로, 위험 상황에서는 "두려움" 벡터가 강해지고 "침착함" 벡터가 약해지는 패턴을 보였다. 주관적 경험과는 구분되는 개념이지만 AI 정렬·안전 연구에 중요한 함의를 갖는다.
+      </div>
+      <div class="callout">
+        💡 <strong>주목:</strong> Anthropic의 수익이 연 $30B를 돌파해 OpenAI($25B)를 처음으로 추월했다. (Broadcom·Google과 3.5GW 컴퓨팅 계약 확대)
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-warn">WARN</span>
+        <div class="news-title">
+          <a href="https://the-decoder.com/openai-sets-two-stage-sora-shutdown-with-app-closing-april-2026-and-api-following-in-september/" target="_blank">OpenAI, Sora 앱 4월 26일 종료 — 하루 $100만 손실에 컴퓨팅 전략 전환</a>
+        </div>
+      </div>
+      <div class="news-source">출처: The Decoder · TechCrunch · OpenAI · 2026.03~04</div>
+      <div class="news-body">
+        OpenAI가 텍스트→영상 서비스 <strong>Sora</strong>의 앱을 2026년 4월 26일 종료한다(API는 9월 24일). 출시 6개월 만에 활성 사용자가 50만 명 이하로 급감하고, 하루 약 $100만의 운영비 부담이 원인이다. 컴퓨팅 자원을 코딩 도구·기업용 AI(프로젝트명 Spud)로 집중 재배치하는 전략적 피벗이다.
+      </div>
+      <div class="callout callout-warn">
+        ⚠️ <strong>주의:</strong> Sora 사용 중인 팀은 4월 26일 이전에 데이터 내보내기를 권장. AI 영상 대안으로는 Runway, Kling, Veo 2 등을 검토.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-new">NEW</span>
+        <div class="news-title">
+          <a href="https://deepmind.google/models/gemma/gemma-4/" target="_blank">Google Gemma 4 공식 출시 — Apache 2.0, 256K 컨텍스트, 엣지 기기 지원</a>
+        </div>
+      </div>
+      <div class="news-source">출처: Google DeepMind · Hugging Face Blog · 2026.04.02</div>
+      <div class="news-body">
+        Google DeepMind가 <strong>Gemma 4</strong>를 Apache 2.0 라이선스로 공개했다. 2B(스마트폰용 엣지)부터 31B(파인튜닝 최적화)까지 4가지 크기로 제공되며, 최대 256K 토큰 컨텍스트, 140개+ 언어 지원, 멀티모달(텍스트+이미지+음성) 입력을 지원한다. 이전 버전 대비 추론·에이전틱 워크플로우 성능이 대폭 향상됐다.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-new">NEW</span>
+        <div class="news-title">
+          <a href="https://www.bloomberg.com/news/articles/2026-04-06/openai-anthropic-google-unite-to-combat-model-copying-in-china" target="_blank">OpenAI·Anthropic·Google, 中 AI 모델 복제 대응 위해 역사적 협력</a>
+        </div>
+      </div>
+      <div class="news-source">출처: Bloomberg · 2026.04.06</div>
+      <div class="news-body">
+        라이벌 관계인 OpenAI, Anthropic, Google이 <strong>중국 경쟁사들의 최신 AI 모델 결과 추출 방지</strong>를 위해 협력체를 구성했다. 지식재산권 보호 및 AI 안보 관점에서 이례적인 공동 대응이다.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-new">NEW</span>
+        <div class="news-title">Hugging Face 이번 주 트렌딩 논문 요약</div>
+      </div>
+      <div class="news-source">출처: Hugging Face Papers (2026 W13~W14)</div>
+      <div class="news-body">
+        <strong>① OmniFlatten</strong> — GPT 기반 실시간 전이중 음성 대화 모델. 텍스트·음성 통합 멀티 스테이지 훈련으로 자연스러운 동시 발화 대화 지원.<br>
+        <strong>② SmolDocling</strong> — 256M 파라미터의 경량 비전-언어 모델. 다양한 문서 유형을 엔드-투-엔드로 변환.<br>
+        <strong>③ CutClaw</strong> — 멀티모달 LLM 기반 자율 에이전트가 장편 영상을 리듬감 있는 숏폼으로 자동 편집.<br>
+        <strong>④ Mem0</strong> — 그래프 기반 메모리 아키텍처로 LLM의 장기 대화 일관성 향상.<br>
+        <strong>⑤ LeWorldModel</strong> — JEPA 프레임워크로 원시 픽셀에서 효율적으로 훈련하는 안정적 월드 모델(2026.04.07).
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ GitHub 트렌딩 -->
+  <div class="section">
+    <div class="section-title">🐙 GitHub AI 오픈소스 트렌딩</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>리포지토리</th>
+          <th>설명</th>
+          <th>⭐ 스타 / 오늘 증가</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://github.com/obra/superpowers" target="_blank"><strong>obra/superpowers</strong></a></td>
+          <td>에이전틱 스킬 프레임워크 &amp; 소프트웨어 개발 방법론</td>
+          <td>141,338 / <strong>+2,170</strong></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/karpathy/autoresearch" target="_blank"><strong>karpathy/autoresearch</strong></a></td>
+          <td>AI 에이전트가 자율로 ML 실험을 설계·실행·반복하는 연구 자동화 도구</td>
+          <td>53,500 / 급성장 중</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/abhigyanpatwari/GitNexus" target="_blank"><strong>abhigyanpatwari/GitNexus</strong></a></td>
+          <td>서버 없는 브라우저 기반 코드 인텔리전스 엔진</td>
+          <td>25,227 / <strong>+981</strong></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/google-ai-edge/gallery" target="_blank"><strong>google-ai-edge/gallery</strong></a></td>
+          <td>온디바이스 ML·생성형 AI 로컬 실행 쇼케이스 (Gemma 4 연동)</td>
+          <td>19,438 / <strong>+853</strong></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/NVIDIA/personaplex" target="_blank"><strong>NVIDIA/personaplex</strong></a></td>
+          <td>NVIDIA PersonaPlex — 고성능 AI 페르소나 생성 코드</td>
+          <td>8,366 / <strong>+589</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="margin-top:16px;">
+      💡 <strong>주목:</strong> <a href="https://github.com/karpathy/autoresearch" target="_blank">karpathy/autoresearch</a>는 MIT 라이선스로 공개된 자율 AI 연구 루프. 단일 GPU로 밤새 100개 이상의 ML 실험을 무인 수행할 수 있어 팀 단위 연구 생산성을 혁신할 가능성이 있다.
+    </div>
+  </div>
+
+  <!-- ⑦ 모바일 게임 AI 인사이트 -->
+  <div class="section">
+    <div class="section-title">🎮 모바일 게임 업계 AI 활용 인사이트</div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-hot">HOT</span>
+        <div class="news-title">
+          <a href="https://segwise.ai/blog/ai-tools-create-ua-ads-mobile-games-apps" target="_blank">Sett $3,000만 시리즈 B 유치 — AI 기반 UA 크리에이티브 자동화 가속</a>
+        </div>
+      </div>
+      <div class="news-source">출처: ContentGrip · segwise.ai · 2026</div>
+      <div class="news-body">
+        모바일 게임 UA 광고 크리에이티브 자동화 플랫폼 <strong>Sett</strong>가 $30M 시리즈 B를 유치했다. AI 에이전트가 리서치→크리에이티브 생성→테스트→최적화를 자동으로 수행하며, 상위 100개 모바일 게임의 56%가 이미 생성형 AI를 UA 크리에이티브에 표준 적용 중이다. 분기당 2,400~2,600개 크리에이티브 변형 생성이 업계 표준으로 자리잡았다.
+      </div>
+      <div class="tip">
+        <strong>이렇게 쓸 수 있어요:</strong> Sett 또는 Layer AI를 UA 파이프라인에 연결하면 동일 아트에서 수십 가지 포맷(플레이어블·배너·영상) 변형을 자동 생성. A/B 테스트 사이클을 주 단위→일 단위로 단축 가능.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-hot">HOT</span>
+        <div class="news-title">
+          <a href="https://www.scenario.com/" target="_blank">Scenario AI: 게임 스타일 학습 에셋 생성기 — 모바일 개발팀 워크플로우 80% 효율화</a>
+        </div>
+      </div>
+      <div class="news-source">출처: scenario.com · AI Game Development Tools 2026</div>
+      <div class="news-body">
+        <strong>Scenario</strong>가 게임 아트 팀의 고유 스타일을 학습해 일관된 스프라이트·UI·텍스처를 자동 생성하는 플랫폼으로 주목받고 있다. 80% 워크플로우 효율화를 달성한 사례가 보고되고 있으며, AI 게임 에셋 생성 시장은 2026년 $1.94B → 2035년 $32.48B로 성장이 전망된다. <strong>Meshy·Tripo AI</strong>는 3D 모델을 8시간→1분 이내로 단축한다.
+      </div>
+      <div class="tip">
+        <strong>이렇게 쓸 수 있어요:</strong> 캐주얼/하이퍼캐주얼 아트 스타일을 Scenario에 10~20장 학습시키면 신규 캐릭터·배경·아이템을 프롬프트 한 줄로 생성. 외주 일정 없이 프로토타입 이터레이션 속도를 대폭 높일 수 있다.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-new">NEW</span>
+        <div class="news-title">
+          <a href="https://huggingface.co/papers/week/2026-W13" target="_blank">HuggingFace 논문: CutClaw — AI가 장편 영상을 자동 숏폼으로 편집</a>
+        </div>
+      </div>
+      <div class="news-source">출처: Hugging Face Papers W13 · 2026.04</div>
+      <div class="news-body">
+        멀티모달 LLM 에이전트 <strong>CutClaw</strong>가 긴 게임플레이 영상을 리듬감 있는 숏폼 클립으로 자동 편집하고 오디오·비주얼 싱크를 맞춘다. Riley Brown이 예고한 "AI 영상 편집 에이전트" 시대와 맞닿는 실질적 기술이다.
+      </div>
+      <div class="tip">
+        <strong>이렇게 쓸 수 있어요:</strong> 게임 트레일러·광고 소재 제작 시 원본 게임플레이 영상을 투입하면 자동으로 하이라이트 숏폼 변환. 마케팅 팀의 영상 편집 리소스를 크게 절감 가능.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="news-item">
+      <div class="news-header">
+        <span class="label label-new">NEW</span>
+        <div class="news-title">
+          <a href="https://boomastudio.com/blog/revolutionizing-mobile-game-development-top-10-ai-apps-for-smarter-android/" target="_blank">modl.ai — AI QA 봇이 실제 플레이어처럼 게임을 테스트, 밸런싱 이슈 자동 탐지</a>
+        </div>
+      </div>
+      <div class="news-source">출처: Booma Studio Blog · Gamesd.app · 2026</div>
+      <div class="news-body">
+        <strong>modl.ai</strong>는 AI 봇이 실제 유저처럼 레벨을 플레이하며 크래시·글리치를 탐지하고 게임 밸런스 문제를 자동 리포트한다. 게임 엔진 및 CI 파이프라인과 통합되어 QA 인력 없이도 빌드마다 자동 회귀 테스트가 가능하다.
+      </div>
+      <div class="tip">
+        <strong>이렇게 쓸 수 있어요:</strong> 하이퍼캐주얼·미드코어 게임의 신규 레벨 추가 시 modl.ai 봇을 CI에 연결해 배포 전 난이도 밸런스 및 크래시를 자동 검증. QA 일정 단축 및 라이브 버그 감소에 직접 기여.
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑧ 핵심 요약 -->
+  <div class="section">
+    <div class="section-title">📌 오늘의 핵심 요약</div>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="card-label">🏆 가장 큰 이슈</div>
+        <div class="card-content"><strong>Anthropic 수익 $30B 돌파</strong>, OpenAI 추월. Claude 내부 감정 벡터 171개 발견으로 AI 감정 연구 새 국면.</div>
+      </div>
+      <div class="summary-card">
+        <div class="card-label">⚠️ 주의 사항</div>
+        <div class="card-content"><strong>OpenAI Sora 앱 4.26 종료.</strong> 사용 중인 팀은 즉시 데이터 백업 필요. AI 영상 대안 검토 권장.</div>
+      </div>
+      <div class="summary-card">
+        <div class="card-label">🔧 바로 쓸 수 있는 도구</div>
+        <div class="card-content"><strong>Gemma 4</strong> (Apache 2.0 무료), <strong>Scenario</strong> (게임 에셋), <strong>modl.ai</strong> (QA 자동화), <strong>karpathy/autoresearch</strong> (ML 실험)</div>
+      </div>
+      <div class="summary-card">
+        <div class="card-label">📈 트렌드 키워드</div>
+        <div class="card-content">Ambient Business · 멀티 에이전트 위임 · 자율 AI 연구 루프 · 온디바이스 AI · UA 크리에이티브 자동화</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    🤖 AI 모닝 브리핑 | 자동 생성일: 2026-04-09 | Claude AI 기반 자율 태스크<br>
+    본 문서는 공개 웹 정보를 기반으로 자동 수집·요약되었습니다. 중요 의사결정 전 원문 확인을 권장합니다.
+  </div>
+
+</div>
+
+<script>
+  // Print filename suggestion (browser-level, cosmetic)
+  window.addEventListener('beforeprint', function() {
+    document.title = '2026-04-09_AI_Morning_Briefing';
+  });
+  window.addEventListener('afterprint', function() {
+    document.title = '2026-04-09 AI 모닝 브리핑';
+  });
+</script>
+
+</body>
+</html>

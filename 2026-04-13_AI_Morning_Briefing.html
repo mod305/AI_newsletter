@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-04-13 AI Morning Briefing</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    background: #fff;https://script.google.com/a/macros/wemadeplay.com/s/AKfycbyye9Jwp9RmqL4X0wnBO4f4W3OzQfB5ZSKLvvFzQ2Dig7HXpnJF1fuIvZsBeniEUwDF/exec 
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* PDF 버튼 */
+  #pdf-btn-wrap {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 9999;
+  }
+  #pdf-btn {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: -0.3px;
+  }
+  #pdf-btn:hover { background: #333; }
+
+  @media print {
+    #pdf-btn-wrap { display: none !important; }
+    @page { margin: 15mm 14mm; size: A4; }
+    .section { page-break-inside: avoid; }
+    body { padding: 0; }
+  }
+
+  /* 헤더 */
+  .header {
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+  .header .date-label {
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #1a1a1a;
+  }
+  .header .subtitle {
+    font-size: 13px;
+    color: #555;
+    margin-top: 4px;
+  }
+
+  /* 섹션 */
+  .section {
+    margin-bottom: 36px;
+    border-bottom: 1px solid #e8e8e8;
+    padding-bottom: 30px;
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .section-icon {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: -0.3px;
+  }
+  .section-desc {
+    font-size: 12px;
+    color: #888;
+    margin-left: auto;
+  }
+
+  /* 뉴스 아이템 */
+  .news-item {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .news-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .news-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .news-title a {
+    color: #1a1a1a;
+    text-decoration: none;
+  }
+  .news-title a:hover { text-decoration: underline; }
+
+  .news-meta {
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 8px;
+  }
+  .news-body {
+    font-size: 13.5px;
+    color: #333;
+    line-height: 1.65;
+  }
+
+  /* 레이블 배지 */
+  .label-hot {
+    display: inline-block;
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+    letter-spacing: 0.3px;
+  }
+  .label-new {
+    display: inline-block;
+    background: #f0f0f0;
+    color: #444;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+    letter-spacing: 0.3px;
+  }
+  .label-warn {
+    display: inline-block;
+    background: #fff0f0;
+    color: #cc0000;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+    letter-spacing: 0.3px;
+  }
+
+  /* 실무 팁 */
+  .tip-box {
+    border-left: 2px solid #ddd;
+    padding: 8px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #444;
+    background: none;
+  }
+  .tip-label {
+    font-weight: 700;
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+
+  /* 경고 콜아웃 */
+  .callout-warn {
+    border-left: 3px solid #cc0000;
+    background: #fff8f8;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #333;
+  }
+  .callout-gray {
+    border-left: 3px solid #1a1a1a;
+    background: #f7f7f7;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #333;
+  }
+
+  /* Threads 인게이지먼트 */
+  .engage-stats {
+    display: inline-flex;
+    gap: 12px;
+    font-size: 11px;
+    color: #888;
+    margin-top: 6px;
+  }
+  .engage-stats span { font-weight: 700; color: #555; }
+
+  /* GitHub 카드 */
+  .github-card {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .github-card:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .github-repo {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .github-repo a {
+    color: #1a1a1a;
+    text-decoration: none;
+  }
+  .github-repo a:hover { text-decoration: underline; }
+
+  .github-stars {
+    display: inline-block;
+    font-size: 11px;
+    color: #888;
+    background: #f5f5f5;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-left: 8px;
+    font-weight: 700;
+  }
+  .github-desc {
+    font-size: 13px;
+    color: #333;
+    margin-top: 4px;
+  }
+  .github-trend {
+    font-size: 11px;
+    color: #555;
+    margin-top: 4px;
+    font-weight: 700;
+  }
+
+  /* 요약 카드 그리드 */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .summary-card {
+    background: #f7f7f7;
+    padding: 14px 16px;
+    border-radius: 4px;
+  }
+  .summary-card-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .summary-card-body {
+    font-size: 13px;
+    color: #1a1a1a;
+    line-height: 1.55;
+  }
+
+  /* HuggingFace 테이블 */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  thead tr {
+    background: #f5f5f5;
+  }
+  th {
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: top;
+    color: #333;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid #e8e8e8;
+    font-size: 11px;
+    color: #aaa;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- PDF 버튼 -->
+<div id="pdf-btn-wrap">
+  <button id="pdf-btn" onclick="
+    document.title = '2026-04-13_AI_Morning_Briefing';
+    window.print();
+  ">📄 PDF 저장</button>
+</div>
+
+<!-- 헤더 -->
+<div class="header">
+  <div class="date-label">2026년 04월 13일 월요일 — AI 모닝 브리핑</div>
+  <h1>🤖 AI Strategy Morning Briefing</h1>
+  <div class="subtitle">수집 기준: 2026-04-13 기준 최근 24시간 | 자동 생성 by AI 전략 비서</div>
+</div>
+
+
+<!-- ① 메신저 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📡</span>
+    <span class="section-title">메신저 — 뉴스 & 이슈</span>
+    <span class="section-desc">Rowan Cheung · The Rundown AI · 미라클레터</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-hot">HOT</span>
+      <a href="https://techcrunch.com/2026/04/12/at-the-humanx-conference-everyone-was-talking-about-claude/" target="_blank">HumanX 컨퍼런스 "Claude Mania" — Anthropic이 OpenAI를 밀어내다</a>
+    </div>
+    <div class="news-meta">출처: TechCrunch · CNBC · Bloomberg | 2026-04-11~12</div>
+    <div class="news-body">
+      샌프란시스코에서 열린 HumanX 컨퍼런스(6,500명 참석)에서 AI 업계의 화두는 OpenAI가 아닌 Anthropic이었습니다. Glean CEO Arvind Jain은 <strong>Claude Code가 'Claude Mania'를 일으켰다</strong>고 표현하며, 기업들이 Claude 도입 압박을 받고 있다고 밝혔습니다. Anthropic은 컨퍼런스에서 고급 사이버보안 특화 모델 <strong>Claude Mythos Preview</strong>를 발표했으며, Amazon·Apple·Microsoft·Cisco 등 약 40개 조직과 'Project Glasswing'으로 한정 배포 중입니다. Claude Code는 현재 연환산 매출 25억 달러(약 3.5조 원) 이상을 기록 중입니다.
+    </div>
+    <div class="callout-gray">
+      💡 <strong>핵심 시사점:</strong> 엔터프라이즈 시장에서 Anthropic의 포지셔닝이 빠르게 강해지고 있음. Claude Code 도입이 사실상 업계 표준으로 자리잡는 추세.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://winbuzzer.com/2026/04/10/google-gemini-now-generates-interactive-visualizations-in-ch-xcxwbn/" target="_blank">Gemini, 인터랙티브 시각화 기능 추가 — ChatGPT·Claude에 이어 삼파전 구도</a>
+    </div>
+    <div class="news-meta">출처: WinBuzzer · AI Weekly | 2026-04-10</div>
+    <div class="news-body">
+      Google Gemini가 4월 9일부터 Pro 사용자 대상으로 채팅 내 <strong>인터랙티브 시각화 생성</strong> 기능을 출시했습니다. OpenAI가 3월 10일, Anthropic이 이틀 뒤 같은 기능을 도입한 이후 구글도 뒤따른 것입니다. Gemini 3.1은 16개 주요 벤치마크 중 13개에서 1위를 차지하고 있으며, 미국 사용자 전체에게 <strong>Personal Intelligence</strong> 기능(Gmail·Photos·YouTube 데이터 연동)을 배포 중입니다. GPT-5.4는 컴퓨터 사용(Computer Use) 벤치마크에서 83% GDPVal 스코어로 리드 중.
+    </div>
+  </div>
+</div>
+
+
+<!-- ② 발견자 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🔍</span>
+    <span class="section-title">발견자 — 창의적 활용</span>
+    <span class="section-desc">Greg Isenberg · 일잘러 장피엠 · Threads @choi.openai · #aithreads</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-hot">HOT</span>
+      <a href="https://x.com/gregisenberg/status/2005317303370486015" target="_blank">Greg Isenberg: "2026년에는 당일 AI 앱 MVP를 완성하라" — Claude Code·Rork·Vibecode 활용법</a>
+    </div>
+    <div class="news-meta">출처: X (@GregIsenberg) · gregisenberg.com | 2026-04-12</div>
+    <div class="news-body">
+      Greg Isenberg이 공유한 모바일 앱 AI 개발 가이드: ① <strong>Claude Code, Rork, Vibecode</strong>로 아이디어가 생긴 당일 MVP를 라이브로 출시 ② Claude Code로 로직 정교화 및 엣지케이스 처리 ③ 핵심 인터랙션을 모바일에 최적화. 또한 <strong>"MCP 서버를 지금 구축하는 것은 2010년에 모바일 앱을 개발하는 것과 같다"</strong>고 언급하며 AI 네이티브 배포 채널의 조기 선점을 강조했습니다. Ideabrowser.com의 'community signals' 기능도 소개 — AI 에이전트가 Reddit·Facebook Groups를 분석해 검증된 창업 아이디어를 발굴해 줍니다.
+    </div>
+    <div class="tip-box">
+      <div class="tip-label">💼 실무 팁</div>
+      Claude Code + Rork 조합으로 게임 프로토타입을 당일 완성할 수 있습니다. MCP 서버를 먼저 구축해두면 AI 에이전트 생태계에서 선점 우위를 가져갈 수 있습니다.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-hot">HOT</span>
+      <a href="https://www.threads.com/@choi.openai" target="_blank">@choi.openai (Threads): "AI로 사람 줄이면 회사도 망한다" — UPenn·BU 'AI Layoff Trap' 논문</a>
+    </div>
+    <div class="news-meta">출처: Threads @choi.openai | 11시간 전 (2026-04-12)</div>
+    <div class="news-body">
+      펜실베이니아 대학(UPenn)과 보스턴 대학(BU) 연구진이 발표한 논문 <strong>'The AI Layoff Trap'</strong>이 소셜 미디어에서 뜨겁게 달구고 있습니다. 논문의 핵심 주장: AI 도입으로 인한 직원 해고 → 소비자 구매력 증발 → 기업 수요 감소 → 기업 스스로 파멸로 이어지는 수학적·구조적 함정. 10만명 이상 기술직 해고가 발생한 2025년 현실을 데이터로 분석했습니다.
+    </div>
+    <div class="engage-stats">
+      ❤️ <span>187</span> 좋아요 &nbsp;💬 <span>20</span> 댓글 &nbsp;🔁 <span>30</span> 리포스트
+    </div>
+    <br>
+    <div class="news-title" style="margin-top:12px;">
+      <span class="label-new">NEW</span>
+      <a href="https://www.threads.com/search/?q=aithreads&serp_type=tags" target="_blank">#aithreads: "클로드코드 카드뉴스+영상화 스킬 공유" (@specal1849)</a>
+    </div>
+    <div class="news-meta">출처: Threads #aithreads | 1시간 전 (2026-04-13)</div>
+    <div class="news-body">
+      AI 콘텐츠 크리에이터 @specal1849가 Claude Code(또는 Codex)로 <strong>카드뉴스 + 영상화 스킬을 자동화</strong>하는 방법을 공유. Gemini Nano + Nanobana + 영상 API를 활용하는 흥미로운 파이프라인 소개. 디자인을 잘 못해도 Claude Code 스킬만으로 콘텐츠 제작 가능하다는 점이 주목받고 있습니다.
+    </div>
+    <div class="engage-stats">
+      ❤️ <span>97</span> 좋아요 &nbsp;💬 <span>29</span> 댓글 &nbsp;🔁 <span>25</span> 리포스트
+    </div>
+  </div>
+</div>
+
+
+<!-- ③ 대행자 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">⚡</span>
+    <span class="section-title">대행자 — 실행 & 리뷰</span>
+    <span class="section-desc">테디노트 · Riley Brown · David Ondrej</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-hot">HOT</span>
+      <a href="https://siliconangle.com/2026/03/30/sett-raises-30m-grow-agent-based-ai-platform-game-studios/" target="_blank">Sett, $30M Series B 조달 — 모바일 게임 UA 크리에이티브 AI 에이전트 플랫폼</a>
+    </div>
+    <div class="news-meta">출처: SiliconANGLE · ContentGrip · Sett.ai | 2026-03-30</div>
+    <div class="news-body">
+      텔아비브 기반 스타트업 Sett이 Greenfield Partners 주도로 <strong>3,000만 달러 Series B</strong>를 완료(총 누적 5,700만 달러). Sett의 AI 에이전트는 성과 데이터 분석 → 플레이어블·비디오 광고 자동 생성 → 광고 네트워크 배포 → 성과 분석까지 <strong>전체 UA 워크플로우를 자동화</strong>합니다. 기존 대비 <strong>15배 빠른 속도, 25배 낮은 비용</strong>을 주장합니다.
+    </div>
+    <div class="tip-box">
+      <div class="tip-label">💼 실무 팁</div>
+      게임 스튜디오 규모와 무관하게 Sett 같은 플랫폼으로 UA 크리에이티브 A/B 테스트 자동화 가능. $4M 광고 예산 없이도 수백 개의 광고 변형 생성이 가능합니다.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://github.com/multica-ai/multica" target="_blank">multica: 오픈소스 에이전트 관리 플랫폼 — 코딩 에이전트를 진짜 팀원으로</a>
+    </div>
+    <div class="news-meta">출처: GitHub (multica-ai/multica) | 2026-04-13</div>
+    <div class="news-body">
+      <strong>multica</strong>는 코딩 AI 에이전트를 실제 팀원처럼 운용하는 오픈소스 관리 플랫폼입니다. 태스크 할당, 진행 상황 추적, 스킬 축적을 지원하며 TypeScript 기반으로 구축됐습니다. 현재 GitHub 스타 9,347개, 하루에만 1,609개가 증가한 급성장 프로젝트입니다. Cursor·GitHub Copilot을 넘어 에이전트 팀 관리 시대로의 전환을 보여주는 사례입니다.
+    </div>
+  </div>
+</div>
+
+
+<!-- ④ 연구자 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🔬</span>
+    <span class="section-title">연구자 — 심층 & 논문</span>
+    <span class="section-desc">Andrej Karpathy · Two Minute Papers · Weekly Deep Dive</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-hot">HOT</span>
+      <a href="https://github.com/karpathy/autoresearch" target="_blank">Karpathy AutoResearch: 630줄 Python으로 AI가 밤새 스스로 실험하는 시대</a>
+    </div>
+    <div class="news-meta">출처: VentureBeat · Fortune · GitHub (karpathy/autoresearch) | 2026-03~04</div>
+    <div class="news-body">
+      Andrej Karpathy가 공개한 <strong>AutoResearch</strong>는 AI 에이전트가 LLM 학습 스크립트를 받아 자율적으로 실험을 설계·실행·분석·반복하는 630줄 오픈소스 프레임워크입니다. 한 번 실행 시 <strong>시간당 약 12회 실험</strong>, 하룻밤에 100회 이상 진행이 가능합니다. Red Hat 환경에서 198회 실험을 무인으로 수행했으며, Shopify CEO도 하룻밤 실행으로 37회 실험·19% 성능 향상을 보고했습니다. 2일 실행 시 'Time to GPT-2' 지표를 <strong>11% 단축</strong>(2.02h → 1.80h) 달성. GitHub 스타 66,000개 이상.
+    </div>
+    <div class="callout-gray">
+      💡 <strong>연구자 시사점:</strong> ML 연구의 실험 사이클이 자동화 가능한 시대로 진입. 게임 AI(NPC 행동, 밸런싱 파라미터) 자동 튜닝에 응용 가능성 주목.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://huggingface.co/papers/trending" target="_blank">HuggingFace 트렌딩 논문: DMax, Mem0, DeepScientist 주목</a>
+    </div>
+    <div class="news-meta">출처: Hugging Face Trending Papers | 2026-04-13</div>
+    <div class="news-body">
+      <strong>DMax</strong>: 병렬 디코딩 시 오류 누적을 줄이는 새로운 확산(Diffusion) 언어 모델 접근법. 자기 정제(Self-Refinement)와 통합 학습 전략으로 효율 향상.<br>
+      <strong>Mem0</strong>: 그래프 기반 메모리 아키텍처로 LLM 장기 대화 일관성 향상. 기존 메모리 시스템 대비 정확도·계산 효율 모두 우수.<br>
+      <strong>DeepScientist</strong>: 베이지안 최적화를 통한 자율 과학 발견 AI — 여러 AI 태스크에서 인간 SOTA를 초월.<br>
+      <strong>Agent Lightning</strong>: 다양한 에이전트 환경을 위한 유연한 RL 학습 프레임워크.
+    </div>
+  </div>
+</div>
+
+
+<!-- ⑤ 그 외 AI 뉴스 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📰</span>
+    <span class="section-title">그 외 AI 뉴스 — Claude · ChatGPT · Gemini</span>
+    <span class="section-desc">HuggingFace · GeekNews 트렌딩 포함</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-warn">WARN</span>
+      <a href="https://www.resultsense.com/news/2026-04-09-anthropic-mythos-cybersecurity-restricted" target="_blank">Claude Mythos — 사이버 악용 우려로 접근 제한, 50개사 한정 배포</a>
+    </div>
+    <div class="news-meta">출처: TechXplore · ResultSense | 2026-04-09</div>
+    <div class="news-body">
+      Anthropic이 Claude Mythos Preview를 발표했으나, 강력한 코딩·추론 능력이 사이버 보안 위협으로 활용될 가능성을 우려해 일반 공개 대신 Project Glasswing을 통해 약 40~50개 기업에만 제한 배포합니다. Amazon, Apple, Microsoft, Cisco, CrowdStrike, Palo Alto Networks, Linux Foundation 등이 포함됩니다.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      Anthropic MCP, 9,700만 설치 돌파 — AI 에이전트 인프라 표준으로 자리매김
+    </div>
+    <div class="news-meta">출처: AI Trends April 2026 Digest | 2026-04</div>
+    <div class="news-body">
+      Anthropic의 Model Context Protocol(MCP)이 2026년 3월 기준 <strong>9,700만 회 설치</strong>를 돌파했습니다. 실험적 표준에서 AI 에이전트 구축을 위한 핵심 인프라로 전환된 것으로 평가됩니다. Greg Isenberg도 MCP 서버 선점을 2010년 모바일 앱 선점에 비유하며 강조했습니다.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      중국 오픈 웨이트 모델 GLM-5.1, Kimi K2.5, Qwen3.5 — 글로벌 벤치마크 상위권 진입
+    </div>
+    <div class="news-meta">출처: AI Trending April 2026 | 2026-04</div>
+    <div class="news-body">
+      2026년 4월 현재 글로벌 AI 벤치마크에서 중국산 오픈 웨이트 모델들이 상위권을 점령하고 있습니다. <strong>GLM-5.1, Kimi K2.5, Qwen3.5</strong>가 GPT·Claude·Gemini에 필적하는 성능을 무료 오픈소스로 제공해 기업들의 선택지가 넓어지고 있습니다.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026" target="_blank">HuggingFace: Gemma-4 패밀리 트렌딩 모델 장악 + 오픈소스 AI Spring 2026 리포트</a>
+    </div>
+    <div class="news-meta">출처: Hugging Face Blog | 2026 Spring</div>
+    <div class="news-body">
+      Google의 Gemma-4 패밀리가 HuggingFace 트렌딩 모델을 지배하고 있습니다. HuggingFace의 Spring 2026 오픈소스 현황 보고서는 AI 연구 공개 생태계의 빠른 성장을 기록 — GitHub AI 관련 리포지토리가 430만 개를 돌파, LLM 관련 프로젝트가 전년 대비 178% 증가했습니다.
+    </div>
+  </div>
+</div>
+
+
+<!-- ⑥ GitHub 트렌딩 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📦</span>
+    <span class="section-title">GitHub AI 오픈소스 트렌딩</span>
+    <span class="section-desc">2026-04-13 기준</span>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/NousResearch/hermes-agent" target="_blank">NousResearch / hermes-agent</a>
+      <span class="github-stars">⭐ 66,168 (+7,454 오늘)</span>
+      <span class="label-hot">HOT</span>
+    </div>
+    <div class="github-desc"><strong>"The agent that grows with you"</strong> — 사용하며 성장하는 AI 에이전트 프레임워크. NousResearch의 최신 에이전트 아키텍처로, 단 하루 만에 7,454개의 스타를 획득하며 GitHub 전체 트렌딩 1위.</div>
+    <div class="github-trend">📈 당일 급등 | Python | 오늘의 가장 주목받는 AI 프로젝트</div>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/microsoft/markitdown" target="_blank">microsoft / markitdown</a>
+      <span class="github-stars">⭐ 104,590 (+2,513 오늘)</span>
+      <span class="label-new">NEW</span>
+    </div>
+    <div class="github-desc"><strong>파일 및 오피스 문서를 Markdown으로 변환하는 Python 도구</strong> — PDF, Word, PowerPoint, Excel 등을 AI 친화적인 Markdown으로 자동 변환. RAG 파이프라인 구축에 필수 도구로 자리매김.</div>
+    <div class="github-trend">📈 지속 성장 | Python | Microsoft 공식 오픈소스</div>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/karpathy/autoresearch" target="_blank">karpathy / autoresearch</a>
+      <span class="github-stars">⭐ 66,000+</span>
+      <span class="label-hot">HOT</span>
+    </div>
+    <div class="github-desc"><strong>AI 에이전트가 자율적으로 ML 실험을 설계·실행·분석하는 630줄 Python 프레임워크</strong> — 단일 GPU에서 밤새 100회 이상 실험 자동 수행. 2025년 3월 공개 후 9,600개 이상 포크. (메신저 섹션 참고)</div>
+    <div class="github-trend">📈 급성장 | Python | Karpathy 공식 프로젝트</div>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/forrestchang/andrej-karpathy-skills" target="_blank">forrestchang / andrej-karpathy-skills</a>
+      <span class="github-stars">⭐ 16,698 (+2,369 오늘)</span>
+      <span class="label-new">NEW</span>
+    </div>
+    <div class="github-desc"><strong>Karpathy의 LLM 코딩 실수 관찰에서 도출된 CLAUDE.md 파일 모음</strong> — Claude Code 행동을 개선하는 단일 CLAUDE.md 파일. LLM이 저지르기 쉬운 코딩 함정들을 사전에 방지하는 가이드라인 모음.</div>
+    <div class="github-trend">📈 당일 급등 | Claude Code 사용자 필수 참고</div>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/coleam00/Archon" target="_blank">coleam00 / Archon</a>
+      <span class="github-stars">⭐ 17,031 (+612 오늘)</span>
+      <span class="label-new">NEW</span>
+    </div>
+    <div class="github-desc"><strong>AI 코딩을 결정론적(Deterministic)으로 만드는 최초의 오픈소스 하네스 빌더</strong> — AI 코딩의 예측 불가능성을 제거하고 반복 가능한 자동화 파이프라인을 구축. TypeScript 기반.</div>
+    <div class="github-trend">📈 지속 성장 | TypeScript | AI 코딩 자동화</div>
+  </div>
+</div>
+
+
+<!-- ⑦ 게임 인사이트 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🎮</span>
+    <span class="section-title">모바일 게임 업계 AI 활용 인사이트</span>
+    <span class="section-desc">캐주얼 / 하이퍼캐주얼 / 미드코어 게임 개발 실무 적용</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-hot">HOT</span>
+      <a href="https://www.contentgrip.com/sett-series-b-ua-automation/" target="_blank">Sett $30M 펀딩 — AI 에이전트로 UA 크리에이티브 전 과정 자동화 시대 개막</a>
+    </div>
+    <div class="news-meta">출처: ContentGrip · SiliconANGLE | 2026-03-30</div>
+    <div class="news-body">
+      Sett의 AI 에이전트는 성과 데이터 분석 → 플레이어블 광고 & 비디오 광고 컨셉 자동 생성 → 광고 네트워크 배포 → A/B 테스트 → 성과 피드백 학습까지 UA 전 워크플로우를 처리합니다. 2026년 말까지 전체 UA 크리에이티브의 <strong>50% 이상이 AI 훅 또는 완전 AI 제작</strong>으로 전환될 것으로 예측됩니다.
+    </div>
+    <div class="tip-box">
+      <div class="tip-label">💼 이렇게 쓸 수 있어요</div>
+      Sett 또는 유사 플랫폼(Layer AI)으로 게임의 핵심 루프 영상을 5~10초 플레이어블 광고로 자동 변환. 수십 개 광고 변형을 동시에 테스트해 CPI를 빠르게 최적화할 수 있습니다.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://segwise.ai/blog/ai-tools-create-ua-ads-mobile-games-apps" target="_blank">Layer AI — 게임 스튜디오 브랜드 학습 기반 대규모 광고 크리에이티브 자동 생성</a>
+    </div>
+    <div class="news-meta">출처: Segwise.ai | 2026</div>
+    <div class="news-body">
+      Layer AI는 게임 스튜디오의 브랜드를 학습한 AI 모델로 수백 개의 UA 크리에이티브를 자동 생성·리사이징·내보내기합니다. 텍스트 스크립트 입력 → 풀모션 비디오 생성, 정적 이미지 → 애니메이션 클립 변환, 브랜드 보이스 기반 광고 스크립트 자동 작성 등을 지원합니다. 상위 광고주($4M+/분기)는 현재 분기당 2,400~2,600개 크리에이티브 변형을 제작하는 추세입니다.
+    </div>
+    <div class="tip-box">
+      <div class="tip-label">💼 이렇게 쓸 수 있어요</div>
+      캐주얼 게임의 캐릭터 스프라이트나 UI 스크린샷을 Layer AI에 입력, 메타·틱톡·구글 광고 각 규격에 맞는 비디오 광고를 자동 생성해 크리에이티브 제작 비용을 대폭 절감하세요.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://tenjin.com/blog/comfyui-workflow-free-ai-tools-to-grow-your-mobile-game/" target="_blank">ComfyUI 워크플로우 — 무료 AI 도구로 모바일 게임 성장 가속</a>
+    </div>
+    <div class="news-meta">출처: Tenjin.com | 2026</div>
+    <div class="news-body">
+      Tenjin이 ComfyUI 기반 무료 AI 워크플로우를 게임 마케팅에 적용하는 방법을 공개했습니다. 로컬에서 실행 가능한 Stable Diffusion 기반 이미지 생성 파이프라인으로 광고 에셋을 빠르게 제작합니다. 중소 규모 게임 스튜디오도 디자이너 없이 고품질 마케팅 에셋을 생산할 수 있는 환경이 갖춰졌습니다.
+    </div>
+    <div class="tip-box">
+      <div class="tip-label">💼 이렇게 쓸 수 있어요</div>
+      ComfyUI + LoRA 파인튜닝으로 게임 특유의 아트 스타일을 학습시킨 뒤, 새 캐릭터 스킨이나 시즌 이벤트 배너를 자동 생성. 라이브 운영 콘텐츠 제작 속도를 10배 이상 높일 수 있습니다.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://github.com/karpathy/autoresearch" target="_blank">AutoResearch 모델 → 게임 밸런싱 자동 최적화에 응용 가능</a>
+    </div>
+    <div class="news-meta">출처: 응용 아이디어 | 2026-04-13</div>
+    <div class="news-body">
+      Karpathy의 AutoResearch 프레임워크를 게임 개발에 응용하면, AI 에이전트가 게임 파라미터(레벨 난이도, 아이템 드롭률, 적 HP)를 자동 조정하며 플레이어 경험 목표치(1일 리텐션, 클리어율 등)를 스스로 최적화하는 시스템 구축이 가능합니다. 단일 GPU에서 하룻밤 100회 이상 시뮬레이션이 가능합니다.
+    </div>
+    <div class="tip-box">
+      <div class="tip-label">💼 이렇게 쓸 수 있어요</div>
+      게임 시뮬레이터 + AutoResearch 방식의 에이전트 루프를 구성해, 레벨 밸런싱 파라미터를 밤새 자동 최적화. QA 인력 없이 수백 가지 설정을 검증할 수 있습니다.
+    </div>
+  </div>
+</div>
+
+
+<!-- ⑧ 핵심 요약 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📋</span>
+    <span class="section-title">핵심 요약</span>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="summary-card-title">🏆 오늘의 빅 이슈</div>
+      <div class="summary-card-body">HumanX 컨퍼런스서 'Claude Mania' 확산. Claude Code가 엔터프라이즈 AI 개발 표준으로 자리매김. Claude Mythos Preview는 사이버보안 한정 배포.</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">🔬 주목할 연구</div>
+      <div class="summary-card-body">Karpathy AutoResearch: AI가 스스로 ML 실험 설계·실행. UPenn 'AI Layoff Trap': AI 해고가 기업 자멸을 부를 수 있다는 수학적 증명.</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">🎮 게임 업계 핵심</div>
+      <div class="summary-card-body">Sett $30M 펀딩으로 UA 크리에이티브 AI 에이전트 확대. 2026년 말 UA 광고의 50%가 AI 제작 예측. Layer AI + ComfyUI로 소규모 스튜디오도 적용 가능.</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">📦 오픈소스 주목</div>
+      <div class="summary-card-body">hermes-agent(+7,454⭐), markitdown(104K⭐), karpathy/autoresearch(66K⭐), forrestchang/andrej-karpathy-skills(+2,369⭐)가 오늘의 급등 리포지토리.</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">💡 창의적 활용</div>
+      <div class="summary-card-body">Claude Code + Rork로 당일 게임 MVP 출시 가능. MCP 서버 구축이 AI 에이전트 시대의 선점 전략. #aithreads에서 Claude Code 카드뉴스 자동화 스킬 주목.</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">📡 모델 경쟁 구도</div>
+      <div class="summary-card-body">GPT-5.4(Computer Use 1위), Gemini 3.1(벤치마크 13/16 1위, Personal Intelligence 출시), Claude Opus 4.6(코딩·추론 최강). 중국 오픈소스(GLM·Kimi·Qwen)도 상위권.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 푸터 -->
+<div class="footer">
+  자동 생성 | AI 전략 비서 Morning Briefing | 2026-04-13<br>
+  수집 출처: Threads (@choi.openai, #aithreads), The Rundown AI, HuggingFace, GitHub Trending, TechCrunch, CNBC, VentureBeat, ContentGrip 외
+</div>
+
+</body>
+</html>

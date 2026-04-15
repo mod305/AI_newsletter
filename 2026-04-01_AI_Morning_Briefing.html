@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 모닝 브리핑 — 2026년 04월 01일</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', Arial, sans-serif;
+    background: #fff;
+    color: #1a1a1a;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .page-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── PDF 버튼 ── */
+  #pdf-btn-wrap {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 9999;
+  }
+  #pdf-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: -0.2px;
+    transition: opacity .15s;
+  }
+  #pdf-btn:hover { opacity: 0.75; }
+
+  /* ── 헤더 ── */
+  .header {
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 20px;
+    margin-bottom: 36px;
+  }
+  .header-meta {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .header .subtitle {
+    font-size: 13px;
+    color: #555;
+    margin-top: 6px;
+  }
+
+  /* ── 섹션 ── */
+  .section {
+    margin-bottom: 44px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    border-bottom: 1.5px solid #e0e0e0;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+  .section-header h2 {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .section-header .channel-label {
+    font-size: 11px;
+    color: #999;
+  }
+
+  /* ── 뉴스 아이템 ── */
+  .news-item {
+    margin-bottom: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .news-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .item-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+  }
+  .label-hot  { background: #1a1a1a; color: #fff; }
+  .label-new  { background: #f0f0f0; color: #444; }
+  .label-warn { background: #ffe0e0; color: #c00; }
+
+  .item-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .item-body {
+    font-size: 13.5px;
+    color: #333;
+    line-height: 1.8;
+  }
+  .item-body ul {
+    padding-left: 16px;
+  }
+  .item-body li {
+    margin-bottom: 4px;
+  }
+  /* 핵심 숫자/강조 */
+  .item-body strong {
+    color: #1a1a1a;
+    font-weight: 700;
+  }
+
+  /* ── 핵심 하이라이트 콜아웃 ── */
+  .highlight {
+    background: #f7f7f7;
+    border-left: 3px solid #1a1a1a;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: #222;
+    line-height: 1.7;
+  }
+  .highlight.warn {
+    border-left-color: #c00;
+    background: #fff8f8;
+  }
+
+  /* ── 팁 박스 ── */
+  .tip {
+    font-size: 12.5px;
+    color: #555;
+    margin-top: 8px;
+    padding-left: 14px;
+    border-left: 2px solid #ddd;
+  }
+  .tip strong { color: #1a1a1a; }
+
+  /* ── 출처 ── */
+  .sources {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: #aaa;
+  }
+  .sources a {
+    color: #555;
+    text-decoration: none;
+    margin-right: 10px;
+  }
+  .sources a:hover { text-decoration: underline; color: #1a1a1a; }
+
+  /* ── 테이블 ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #888;
+    padding: 6px 10px;
+    border-bottom: 1.5px solid #e0e0e0;
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #f3f3f3;
+    vertical-align: top;
+    color: #333;
+  }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: #1a1a1a; }
+  td a { color: #333; text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  .stars { font-weight: 700; color: #1a1a1a; }
+
+  /* ── 요약 박스 ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .summary-card {
+    background: #f7f7f7;
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .summary-card .card-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+  .summary-card .card-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    line-height: 1.5;
+  }
+
+  /* ── 마무리 문장 ── */
+  .closing {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.85;
+    border-top: 1.5px solid #1a1a1a;
+    padding-top: 20px;
+    margin-top: 32px;
+  }
+
+  /* ── 푸터 ── */
+  .footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid #e8e8e8;
+    font-size: 11.5px;
+    color: #bbb;
+  }
+
+  /* ── 인쇄/PDF ── */
+  @media print {
+    #pdf-btn-wrap { display: none !important; }
+    body { font-size: 12px; }
+    .page-wrap { padding: 0; max-width: 100%; }
+    .section { page-break-inside: avoid; }
+    a { color: #333 !important; }
+    @page { margin: 15mm 14mm; size: A4; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PDF 다운로드 버튼 -->
+<div id="pdf-btn-wrap">
+  <button id="pdf-btn" onclick="downloadPDF()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="12" y1="18" x2="12" y2="12"/>
+      <polyline points="9 15 12 18 15 15"/>
+    </svg>
+    PDF 저장
+  </button>
+</div>
+
+<div class="page-wrap">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <p class="header-meta">AI 모닝 브리핑 &nbsp;·&nbsp; 2026. 04. 01 (수) &nbsp;·&nbsp; 최근 24시간</p>
+    <h1>오늘 꼭 알아야 할<br>AI 핵심 뉴스</h1>
+    <p class="subtitle">메신저 · 발견자 · 대행자 · 연구자 · GitHub 트렌딩 · 게임 인사이트</p>
+  </div>
+
+
+  <!-- 1. 메신저 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>📡 메신저 — 뉴스 &amp; 이슈</h2>
+      <span class="channel-label">Rowan Cheung · The Rundown AI · 미라클레터</span>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-hot">🔥 HOT</span>
+      <p class="item-title">Gemini, ChatGPT·Claude 대화 기록 통째로 이식하는 '스위칭 툴' 공식 출시</p>
+      <div class="item-body">
+        <ul>
+          <li>ChatGPT·Claude 메모리·대화 기록을 ZIP 파일(최대 5GB)로 Gemini에 그대로 이식 — 3/31~4/1 전 무료 계정 롤아웃</li>
+          <li>요약 프롬프트 복사·붙여넣기 방식으로 전환 비용 <strong>사실상 제로</strong> → AI 플랫폼 간 데이터 이식성 전쟁 본격화</li>
+          <li>한국 포함 대다수 국가 즉시 사용 가능 (UK·EEA 제외)</li>
+        </ul>
+      </div>
+      <p class="sources">출처: <a href="https://www.eweek.com/news/google-gemini-switching-tools-import-chatgpt-claude-data/" target="_blank">eWeek</a> <a href="https://www.ghacks.net/2026/03/31/google-adds-chatgpt-and-claude-import-tools-to-gemini-for-memory-and-chat-history/" target="_blank">gHacks</a></p>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-hot">🔥 HOT</span>
+      <p class="item-title">GPT-5.4 출시 — 100만 토큰 · 네이티브 컴퓨터 사용 · 역대 최고 벤치마크</p>
+      <div class="item-body">
+        <ul>
+          <li>API 컨텍스트 창 <strong>100만 토큰</strong>, OSWorld-V 75% · GDPval <strong>83%</strong>(OpenAI 역대 최고)</li>
+          <li>Codex에서 네이티브 컴퓨터 조작(computer-use) 기능 <strong>최초</strong> 탑재 — AI가 직접 앱을 열고 클릭·입력</li>
+          <li>기존 GPT-5.2 Thinking은 2026년 6월 5일 은퇴 예정</li>
+        </ul>
+      </div>
+      <p class="sources">출처: <a href="https://openai.com/index/introducing-gpt-5-4/" target="_blank">OpenAI</a> <a href="https://www.emergingtechdaily.com/post/gpt-5-release-2026-dates-gpt-5-3-updates" target="_blank">Emerging Tech Daily</a></p>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-new">NEW</span>
+      <p class="item-title">Anthropic 'Claude Mythos' 신모델 파이프라인 포착 + Claude 미국 앱스토어 1위</p>
+      <div class="item-body">
+        <ul>
+          <li>Opus 상위 4번째 티어 <strong>Claude Mythos</strong> 훈련 완료, 고급 추론 특화 · 기업 파일럿 진행 중</li>
+          <li>Claude 미국 App Store <strong>역대 최초 1위</strong> 달성, 전 사용자 메모리 기능 정식 출시</li>
+          <li>Sonnet 4.6 / Opus 4.6 — 100만 토큰 컨텍스트 베타 · Computer Use(Mac 화면 조작) 프리뷰 공개</li>
+        </ul>
+      </div>
+      <p class="sources">출처: <a href="https://siliconangle.com/2026/03/27/anthropic-launch-new-claude-mythos-model-advanced-reasoning-features/" target="_blank">SiliconANGLE</a> <a href="https://releasebot.io/updates/anthropic/claude" target="_blank">Releasebot</a></p>
+    </div>
+  </div>
+
+
+  <!-- 2. 발견자 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>💡 발견자 — 창의적 활용</h2>
+      <span class="channel-label">일잘러 장피엠 · Greg Isenberg · Curious Refuge</span>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-hot">🔥 HOT</span>
+      <p class="item-title">Greg Isenberg: "AI 에이전트 스웜으로 직원 0명 $1억 기업, 18개월 내 탄생할 것"</p>
+      <div class="item-body">
+        <ul>
+          <li>AI 에이전트가 인간 승인 없이 <strong>다른 에이전트를 고용·결제</strong> — 마케팅 에이전트가 디자인 에이전트를 자율 고용하는 시대 임박</li>
+          <li>로컬 실행 AI(프라이버시 보장)에 <strong>10배 프리미엄</strong> 지불 의향 확인 → "로컬 AI가 다음 골드러시"</li>
+          <li>AI-first SaaS 아이디어→$10K MRR 실전 마스터클래스 공개 (제로 이론, 10단계 실행)</li>
+        </ul>
+      </div>
+      <p class="sources">출처: <a href="https://x.com/gregisenberg/status/1956703650744578091" target="_blank">Greg Isenberg X</a> <a href="https://x.com/gregisenberg/status/1993309765426962612" target="_blank">2026 예측 트윗</a></p>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-new">NEW</span>
+      <p class="item-title">Curious Refuge, 세계 최초 AI 영화제 'WAIFF 2026' 4월 칸에서 개최</p>
+      <div class="item-body">
+        <ul>
+          <li>4월 21~22일 프랑스 칸 — AI 제작 단편 세계 경쟁, 4월 2일·9일 무료 웨비나 진행</li>
+          <li>4월 7일 Advanced AI Filmmaking 코스 등록 오픈 — 할리우드 수준 AI 영화 제작 커리큘럼</li>
+        </ul>
+      </div>
+      <p class="sources">출처: <a href="https://curiousrefuge.com/all-events/waiff2026-cannes" target="_blank">Curious Refuge - WAIFF 2026</a></p>
+    </div>
+  </div>
+
+
+  <!-- 3. 대행자 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>⚙️ 대행자 — 실행 &amp; 리뷰</h2>
+      <span class="channel-label">테디노트 · Riley Brown · David Ondrej</span>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-hot">🔥 HOT</span>
+      <p class="item-title">David Ondrej: "에이전트가 SaaS를 죽인다 — Claude가 작업 실행 레이어가 됐다"</p>
+      <div class="item-body">
+        <ul>
+          <li>Cowork 플러그인으로 AI 에이전트가 CRM·문서·DB에 <strong>직접 로그인해 전체 워크플로우 자율 실행</strong></li>
+          <li>"UI + 통합 + 시트당 과금" SaaS 구독 모델 경쟁력 상실, 2026년 기업 AI CapEx <strong>$4,700억</strong> 돌파 예상</li>
+          <li>Pinecone + N8N 멀티에이전트 YouTube 사전 제작 자동화 실전 가이드 공개</li>
+        </ul>
+      </div>
+      <p class="sources">출처: <a href="https://omegafunction.com/briefings/harnessing-ai-agents-for-advanced-automation-a-comprehensive-guide-by-david-ondrej/" target="_blank">David Ondrej 가이드</a> <a href="https://www.davidondrej.com/" target="_blank">홈페이지</a></p>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-new">NEW</span>
+      <p class="item-title">Riley Brown: 바이브코딩으로 $9M 앱 개발 + 'AI 마스터 6단계' 공개</p>
+      <div class="item-body">
+        <ul>
+          <li>Claude Code·Rork·Vibecode로 기술 없이 <strong>$9M 앱</strong> 개발 방법론 공개, 100+ 실용 활용법 마인드맵 제시</li>
+          <li>Gartner: 2026년 말까지 기업 워크플로우의 <strong>80%</strong>에 AI 에이전트 관여 전망</li>
+        </ul>
+      </div>
+      <p class="sources">출처: <a href="https://x.com/rileybrown_ai/status/1914139690791481766" target="_blank">Riley Brown X</a> <a href="https://www.nazdiocampo.com/riley-brown-vibe-coding-guide-build-ai-app-9-million-dollars/" target="_blank">VibeCode 가이드</a></p>
+    </div>
+  </div>
+
+
+  <!-- 4. 연구자 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>🔬 연구자 — 심층 &amp; 논문</h2>
+      <span class="channel-label">Andrej Karpathy · Two Minute Papers · Weekly Deep Dive</span>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-hot">🔥 HOT</span>
+      <p class="item-title">Karpathy 'AutoResearch' — AI가 밤새 스스로 ML 연구를 수행하다</p>
+      <div class="item-body">
+        <ul>
+          <li>630줄 Python, 단일 GPU로 실행 — AI 에이전트가 코드 수정·학습·평가를 <strong>자율 반복</strong></li>
+          <li>2일간 <strong>700건 실험</strong> 자동 수행 → 20개 최적화 발견 → LLM 학습 속도 <strong>11% 향상</strong></li>
+          <li>Shopify CEO 직접 사용 → 19% 성능 향상 보고 / GitHub <strong>21K+</strong> 스타 (출시 3주 만에 급상승)</li>
+        </ul>
+      </div>
+      <p class="sources">출처: <a href="https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/" target="_blank">Fortune</a> <a href="https://github.com/karpathy/autoresearch" target="_blank">GitHub</a></p>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-new">NEW</span>
+      <p class="item-title">The AI Scientist — 완전 자율 AI 연구 논문, Nature 게재 달성</p>
+      <div class="item-body">
+        <ul>
+          <li>Sakana AI의 <strong>"The AI Scientist"</strong> — AI가 쓴 과학 논문이 Nature 최초 게재</li>
+          <li>가설 수립 → 실험 → 코드 실행 → 논문 작성 → 리뷰 대응까지 전 단계 자율 수행</li>
+        </ul>
+      </div>
+      <p class="sources">출처: <a href="https://sakana.ai/ai-scientist-nature/" target="_blank">Sakana AI</a></p>
+    </div>
+  </div>
+
+
+  <!-- 5. 그 외 AI 뉴스 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>🌐 그 외 주요 AI 뉴스</h2>
+      <span class="channel-label">Claude · ChatGPT · Gemini · 자율 에이전트 보안</span>
+    </div>
+
+    <div class="news-item">
+      <p class="item-title" style="font-size:13px; font-weight:700; color:#555; margin-bottom:10px;">Anthropic Claude — 3월~4월 주요 업데이트</p>
+      <table>
+        <tr><th>기능</th><th>내용</th></tr>
+        <tr><td><strong>Computer Use</strong></td><td>Pro·Max 프리뷰 — Mac 화면 직접 조작 (클릭·타이핑·앱 실행)</td></tr>
+        <tr><td><strong>Code Channels</strong></td><td>Telegram·Discord에서 에이전트 작업 원격 할당·모니터링</td></tr>
+        <tr><td><strong>Agent Skills</strong></td><td>전문 작업용 동적 스킬 시스템, Cowork 플러그인 통합</td></tr>
+        <tr><td><strong>Compaction API</strong></td><td>서버사이드 컨텍스트 압축 → 사실상 무한 대화 가능</td></tr>
+        <tr><td><strong>Dispatch</strong></td><td>폰에서 지시 → Mac에서 에이전트 자동 완료 워크플로우</td></tr>
+      </table>
+      <p class="sources" style="margin-top:8px;">출처: <a href="https://www.cnbc.com/2026/03/24/anthropic-claude-ai-agent-use-computer-finish-tasks.html" target="_blank">CNBC</a> <a href="https://releasebot.io/updates/anthropic" target="_blank">Releasebot</a></p>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-warn">⚠️ 보안 경보</span>
+      <p class="item-title">OpenClaw 보안 위기 — GitHub 1위 프로젝트에서 악성 스킬 800개+ 발견</p>
+      <div class="item-body">
+        <div class="highlight warn">
+          CVE-2026-25253 (CVSS 8.8): 원클릭 RCE 취약점 — localhost 인스턴스도 원격 코드 실행 가능.<br>
+          ClawHub 레지스트리 내 악성 스킬 <strong>800개+(약 20%)</strong> 발견, macOS Stealer 배포 확인.<br>
+          → <strong>v2026.1.29 이상으로 즉시 업데이트, 설치된 스킬 전수 검토 필수.</strong>
+        </div>
+        <ul style="margin-top:10px;">
+          <li>RSAC 2026: 에이전트 배포 계획 기업 <strong>83%</strong> vs 보안 준비 완료 기업 <strong>29%</strong> — 격차 심각</li>
+          <li>"2026년 말 AI 에이전트가 최대 공격 벡터" 응답 <strong>48%</strong></li>
+        </ul>
+      </div>
+      <p class="sources">출처: <a href="https://thenewstack.io/openclaw-github-stars-security/" target="_blank">The New Stack</a> <a href="https://particula.tech/blog/openclaw-security-crisis-malicious-ai-agents" target="_blank">Particula</a> <a href="https://www.microsoft.com/en-us/security/blog/2026/03/20/secure-agentic-ai-end-to-end/" target="_blank">Microsoft Security</a></p>
+    </div>
+  </div>
+
+
+  <!-- 6. GitHub 트렌딩 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>📦 GitHub AI 오픈소스 트렌딩</h2>
+      <span class="channel-label">2026년 4월 기준</span>
+    </div>
+
+    <table>
+      <tr>
+        <th>#</th>
+        <th>리포지토리</th>
+        <th>스타</th>
+        <th>한 줄 요약</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td><a href="https://openclaws.io" target="_blank">OpenClaw ⚠️</a></td>
+        <td class="stars">342,000+</td>
+        <td>로컬 개인 AI 허브, 50+ 메신저 통합 — <strong>보안 패치 필수</strong></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><a href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank">AutoGPT</a></td>
+        <td class="stars">183,000+</td>
+        <td>목표를 받으면 스스로 분해·실행하는 자율 에이전트 플랫폼</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><a href="https://github.com/n8n-io/n8n" target="_blank">n8n</a></td>
+        <td class="stars">181,000+</td>
+        <td>네이티브 AI 탑재, 400+ 서비스 연동 오픈소스 워크플로우 자동화</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><a href="https://github.com/open-webui/open-webui" target="_blank">Open WebUI</a></td>
+        <td class="stars">124,000+</td>
+        <td>Ollama 연결, ChatGPT 스타일 셀프호스팅 UI (2.8억+ 다운로드)</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><a href="https://github.com/karpathy/autoresearch" target="_blank">karpathy/autoresearch 🚀</a></td>
+        <td class="stars">21,000+</td>
+        <td>AI가 밤새 ML 실험을 자율 반복 — 3주 만에 급상승 중</td>
+      </tr>
+    </table>
+  </div>
+
+
+  <!-- 7. 게임 인사이트 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>🎮 모바일 게임 업계 AI 인사이트</h2>
+      <span class="channel-label">캐주얼 · 하이퍼캐주얼 · 미드코어 개발자 맞춤</span>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-hot">🔥 HOT</span>
+      <p class="item-title">Sett, 시리즈 B $30M 유치 — AI 에이전트로 게임 UA 완전 자동화</p>
+      <div class="item-body">
+        <ul>
+          <li>성과 분석 → 플레이어블·비디오 광고 생성 → 배포 → 학습까지 <strong>완전 자동화</strong></li>
+          <li>크리에이티브 반복 소요 시간 <strong>수 주 → 수 시간</strong>으로 단축, Zynga·Playtika·Papaya 고객사 확보</li>
+          <li>누적 투자 $57M, 연말 핀테크·이커머스 확장 계획</li>
+        </ul>
+      </div>
+      <p class="tip"><strong>실무 팁:</strong> AI로 10~20개 소재 변형 빠르게 생성 후 소액 A/B 테스트 → Sett 방식의 자동화 루프를 소규모로 내재화하면 UA팀 없이도 크리에이티브 최적화 가능.</p>
+      <p class="sources">출처: <a href="https://siliconangle.com/2026/03/30/sett-raises-30m-grow-agent-based-ai-platform-game-studios/" target="_blank">SiliconANGLE</a> <a href="https://www.pocketgamer.biz/sett-raises-30m-to-scale-ai-driven-marketing-automation-platform/" target="_blank">PocketGamer</a> <a href="https://www.sett.ai/" target="_blank">Sett.ai</a></p>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-new">NEW</span>
+      <p class="item-title">AI Live Ops 개인화 — D7·D30 리텐션 최대 50% 향상 사례 보고</p>
+      <div class="item-body">
+        <ul>
+          <li>플레이어 행동 실시간 분석 → 컨텍스트 기반 이벤트 자동 트리거 (어려운 레벨 직후 'Comeback Kit' 등)</li>
+          <li><strong>Elevatix</strong>: ML 기반 IAP 개인화 실시간 엔진 — 수동 스케줄링 없이 자동 최적화</li>
+        </ul>
+      </div>
+      <p class="tip"><strong>실무 팁:</strong> D1 리텐션 A/B 테스트 자동화부터 시작해, 세그먼트별 이탈 예측 모델 → 위험군 자동 오퍼 발송 순서로 점진적 도입 권장.</p>
+      <p class="sources">출처: <a href="https://www.pocketgamer.biz/2026-live-ops-trends-templatisation-personalisation-and-ai/" target="_blank">PocketGamer</a> <a href="https://www.elevatix.io" target="_blank">Elevatix.io</a></p>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-new">NEW</span>
+      <p class="item-title">AI 게임 에셋 생성 — 3D 모델 60초, 2D 스프라이트 10초로 단축</p>
+      <div class="item-body">
+        <ul>
+          <li><strong>SEELE</strong>: 2D 스프라이트 5~10초, 3D 모델 30~60초 (기존 Blender 수작업 8시간 → 60초)</li>
+          <li><strong>Scenario</strong>: 아트 바이블 학습 후 브랜드 스타일 일관성 있는 에셋 대량 자동 생성</li>
+        </ul>
+      </div>
+      <p class="tip"><strong>실무 팁:</strong> Scenario에 자사 스타일 학습 → UI·스프라이트 대량 생성으로 아트 반복 작업 80% 절감. 초기 프로토타입 단계에 SEELE로 더미 에셋 즉시 생성해 플레이 테스트를 수주 앞당길 것.</p>
+      <p class="sources">출처: <a href="https://www.seeles.ai/resources/blogs/ai-generated-game-assets-games" target="_blank">SEELE</a> <a href="https://www.scenario.com/" target="_blank">Scenario.com</a></p>
+    </div>
+
+    <div class="news-item">
+      <span class="item-label label-new">NEW</span>
+      <p class="item-title">AI 네이티브 UA 전략 — 크리에이티브 생산량 경쟁은 끝났다</p>
+      <div class="item-body">
+        <ul>
+          <li>AI 대량 소재 생성으로 채널 포화 → <strong>생산량</strong>이 아닌 <strong>세그먼트별 타겟팅 정확도</strong>가 승부처</li>
+          <li>"AI로 경쟁자와 같은 속도로 만들면 지는 게임 — AI로 더 잘 타겟팅하는 팀이 이긴다"</li>
+        </ul>
+      </div>
+      <p class="tip"><strong>실무 팁:</strong> 소재 A/B 테스트 자동화는 AI에, 테스트 설계(어떤 가설 검증?)는 인간이 담당. Bigabid 오토파일럿을 소액($500~$1,000/주)으로 먼저 검증 후 확대.</p>
+      <p class="sources">출처: <a href="https://blog.playio.co/ai-in-mobile-games-strategy" target="_blank">Playio Blog</a> <a href="https://www.bigabid.com/mobile-gaming-trends-2026/" target="_blank">Bigabid</a></p>
+    </div>
+  </div>
+
+
+  <!-- 오늘의 요약 -->
+  <div class="section">
+    <div class="section-header">
+      <h2>📌 오늘의 핵심 요약</h2>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <p class="card-label">오늘 최대 이슈</p>
+        <p class="card-value">Gemini 대화 기록 이식 기능 출시 — AI 플랫폼 전환 전쟁 개막</p>
+      </div>
+      <div class="summary-card">
+        <p class="card-label">모델 업데이트</p>
+        <p class="card-value">GPT-5.4 출시 · Claude Mythos 예고 · 100만 토큰 컨텍스트 시대</p>
+      </div>
+      <div class="summary-card">
+        <p class="card-label">⚠️ 보안 경보</p>
+        <p class="card-value">OpenClaw 악성 스킬 20% 발견 + RCE 취약점 — 즉시 업데이트 필수</p>
+      </div>
+      <div class="summary-card">
+        <p class="card-label">GitHub 핫</p>
+        <p class="card-value">OpenClaw 342K★ (보안 위기) · karpathy/autoresearch 급상승</p>
+      </div>
+      <div class="summary-card">
+        <p class="card-label">게임 업계 핵심</p>
+        <p class="card-value">Sett $30M 유치 — AI UA 자동화 시장 본격화</p>
+      </div>
+      <div class="summary-card">
+        <p class="card-label">연구 하이라이트</p>
+        <p class="card-value">Karpathy AutoResearch + AI Scientist Nature 게재 — AI가 AI를 연구하는 시대</p>
+      </div>
+    </div>
+
+    <div class="closing">
+      AI는 이제 "도구"를 넘어 <strong>"자율 행위자"</strong>가 됐다. 에이전트가 다른 에이전트를 고용하고, AI가 스스로 연구를 수행하며, 플랫폼은 경쟁사 대화 기록까지 흡수하는 시대. 동시에 OpenClaw 보안 위기가 보여주듯, 에이전트가 강력해질수록 <strong>보안 거버넌스 없는 도입은 최대 리스크</strong>가 된다.
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>자동 생성: 2026-04-01 &nbsp;·&nbsp; AI 전략 비서 스케줄러 &nbsp;·&nbsp; 다음 브리핑은 내일 아침 자동 발송됩니다.</p>
+  </div>
+
+</div>
+
+<script>
+function downloadPDF() {
+  const btn = document.getElementById('pdf-btn-wrap');
+  btn.style.display = 'none';
+  const orig = document.title;
+  document.title = '2026-04-01_AI_Morning_Briefing';
+  window.print();
+  setTimeout(() => { btn.style.display = 'block'; document.title = orig; }, 500);
+}
+</script>
+</body>
+</html>
