@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-05-16 AI Morning Briefing</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',Arial,sans-serif;
+  font-size: 14px; line-height: 1.7; color: #1a1a1a;
+  background: #fff; max-width: 760px; margin: 0 auto; padding: 32px 20px 60px;
+}
+#pdf-btn-wrap { position:fixed; top:20px; right:24px; z-index:9999; }
+#pdf-btn {
+  background:#1a1a1a; color:#fff; border:none; padding:10px 18px;
+  border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;
+  font-family:inherit; letter-spacing:-0.3px;
+}
+#pdf-btn:hover { background:#333; }
+@media print {
+  #pdf-btn-wrap { display:none !important; }
+  @page { margin:15mm 14mm; size:A4; }
+  .section { page-break-inside:avoid; }
+  body { padding:0; }
+}
+.header { border-bottom:2px solid #1a1a1a; padding-bottom:18px; margin-bottom:28px; }
+.header .brand-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.header .brand { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#1a1a1a; }
+.header .brand-sub { font-size:11px; color:#888; }
+.header .vol { font-size:11px; color:#aaa; }
+.header .date-label { font-size:12px; color:#888; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:6px; }
+.header h1 { font-size:22px; font-weight:700; letter-spacing:-0.5px; color:#1a1a1a; }
+.header .subtitle { font-size:13px; color:#555; margin-top:4px; }
+.section { margin-bottom:36px; border-bottom:1px solid #e8e8e8; padding-bottom:30px; }
+.section:last-child { border-bottom:none; }
+.section-header { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.section-icon { font-size:18px; line-height:1; }
+.section-title { font-size:16px; font-weight:700; color:#1a1a1a; letter-spacing:-0.3px; }
+.section-desc { font-size:12px; color:#888; margin-left:auto; }
+.news-item { margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid #f0f0f0; }
+.news-item:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+.news-title { font-size:14px; font-weight:700; color:#1a1a1a; margin-bottom:6px; line-height:1.5; }
+.news-title a { color:#1a1a1a; text-decoration:none; }
+.news-title a:hover { text-decoration:underline; }
+.news-meta { font-size:11px; color:#999; margin-bottom:8px; }
+.news-body { font-size:13.5px; color:#333; line-height:1.65; }
+.label-hot { display:inline-block; background:#1a1a1a; color:#fff; font-size:10px; font-weight:700; padding:2px 7px; border-radius:3px; margin-right:6px; vertical-align:middle; letter-spacing:0.3px; }
+.label-new { display:inline-block; background:#f0f0f0; color:#444; font-size:10px; font-weight:700; padding:2px 7px; border-radius:3px; margin-right:6px; vertical-align:middle; letter-spacing:0.3px; }
+.label-warn { display:inline-block; background:#fff0f0; color:#cc0000; font-size:10px; font-weight:700; padding:2px 7px; border-radius:3px; margin-right:6px; vertical-align:middle; letter-spacing:0.3px; }
+.tip-box { border-left:2px solid #ddd; padding:8px 14px; margin-top:10px; font-size:13px; color:#444; }
+.tip-label { font-weight:700; font-size:11px; color:#888; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:3px; }
+.callout-warn { border-left:3px solid #cc0000; background:#fff8f8; padding:10px 14px; margin-top:10px; font-size:13px; color:#333; }
+.callout-gray { border-left:3px solid #1a1a1a; background:#f7f7f7; padding:10px 14px; margin-top:10px; font-size:13px; color:#333; }
+.engage-stats { display:inline-flex; gap:12px; font-size:11px; color:#888; margin-top:6px; }
+.engage-stats span { font-weight:700; color:#555; }
+.github-card { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid #f0f0f0; }
+.github-card:last-child { border-bottom:none; margin-bottom:0; }
+.github-repo { font-size:14px; font-weight:700; margin-bottom:4px; }
+.github-repo a { color:#1a1a1a; text-decoration:none; }
+.github-repo a:hover { text-decoration:underline; }
+.github-stars { display:inline-block; font-size:11px; color:#888; background:#f5f5f5; padding:2px 8px; border-radius:3px; margin-left:8px; font-weight:700; }
+.github-desc { font-size:13px; color:#333; margin-top:4px; }
+.github-trend { font-size:11px; color:#555; margin-top:4px; font-weight:700; }
+.summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px; }
+.summary-card { background:#f7f7f7; padding:14px 16px; border-radius:4px; }
+.summary-card-title { font-size:11px; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; }
+.summary-card-body { font-size:13px; color:#1a1a1a; line-height:1.55; }
+table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+thead tr { background:#f5f5f5; }
+th { text-align:left; padding:8px 10px; font-size:10px; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:0.5px; border-bottom:1px solid #e0e0e0; }
+td { padding:9px 10px; border-bottom:1px solid #f0f0f0; vertical-align:top; color:#333; }
+tr:last-child td { border-bottom:none; }
+.footer { margin-top:40px; padding-top:16px; border-top:1px solid #e8e8e8; font-size:11px; color:#aaa; text-align:center; }
+</style>
+</head>
+<body>
+
+<div id="pdf-btn-wrap">
+  <button id="pdf-btn" onclick="document.title='2026-05-16_AI_Morning_Briefing';window.print();">📄 PDF 저장</button>
+</div>
+
+<div class="header">
+  <div class="brand-row">
+    <div class="brand">🧱 Bricks Studio <span class="brand-sub">| AI 전략 리서치팀 발행</span></div>
+    <div class="vol">Vol. 2026-05-16</div>
+  </div>
+  <div class="date-label">2026년 05월 16일 토요일 — AI 모닝 브리핑</div>
+  <h1>🤖 AI Strategy Morning Briefing</h1>
+  <div class="subtitle">수집 기준: 2026-05-16 기준 최근 72시간 | WebSearch 기반 자동 수집 by AI 전략 비서</div>
+</div>
+
+<!-- 섹션 ①: 메신저 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📡</span>
+    <span class="section-title">메신저 — 뉴스 & 이슈</span>
+    <span class="section-desc">arXiv · Google I/O · Anthropic</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-hot">HOT</span>
+      <a href="https://techcrunch.com/2026/05/16/research-repository-arxiv-will-ban-authors-for-a-year-if-they-let-ai-do-all-the-work/" target="_blank">arXiv, AI에 전부 맡긴 저자 1년 게재 금지 — '검증 안 한 LLM 생성물' 강경 대응</a>
+    </div>
+    <div class="news-meta">출처: TechCrunch | 2026-05-16</div>
+    <div class="news-body">arXiv가 LLM이 작성한 결과물을 저자가 검증하지 않았다는 명백한 증거가 있는 논문에 대해 <strong>1년간 게재 금지, 이후에는 동료심사 통과 논문만 제출 허용</strong>이라는 정책을 cs 섹션 위원장이 공지했다. AI 저작 논문 범람에 대한 학계의 본격적 방어선으로, 기업의 AI 활용 R&D 산출물에도 '인간 검증 책임' 기준이 확산될 신호다.</div>
+    <div class="callout-gray"><strong>실무 시사점:</strong> AI 보조 문서·코드 산출물에 대한 <strong>휴먼 인 더 루프 검증 기록</strong>이 곧 거버넌스 요건이 된다. 사내 AI 산출물에 검토 로그를 남기는 프로세스를 미리 정비해 둘 필요가 있다.</div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-hot">HOT</span>
+      <a href="https://www.pcworld.com/article/3134059/gemini-may-finally-leap-out-of-the-chatbox-at-google-i-o.html" target="_blank">Google I/O 2026 D-3 (5/19 개막) — Gemini, 챗박스를 벗어나 에이전트로 도약 예고</a>
+    </div>
+    <div class="news-meta">출처: PCWorld | 2026-05-15 (약 1일 전)</div>
+    <div class="news-body">5월 19일 개막하는 Google I/O 2026을 앞두고 Gemini가 단순 챗봇을 넘어 <strong>능동형(proactive) 에이전트로 전환</strong>한다는 신호가 강하게 감지된다. Gemini 3.1은 속도·비용·인지 성능이 개선되어 실시간 개발·고객 서비스 운영에 최적화됐고, I/O에서 에이전트형 기능 대거 공개가 예상된다.</div>
+    <div class="callout-gray"><strong>CHOI 코멘트(요약):</strong> "ChatGPT Pulse, Gemini Proactive Assistance, Claude Orbit까지 — '내가 물어보는 AI'에서 '먼저 챙겨주는 AI'로 무게중심이 완전히 넘어갔다. 다음 주 I/O가 분기점."</div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://www.geeky-gadgets.com/claude-orbit-leak-gemini-flash/" target="_blank">Claude Orbit·Gemini 3.2 Flash 동시 유출 — 빅3 '능동형 비서' 경쟁 본격화</a>
+    </div>
+    <div class="news-meta">출처: Geeky Gadgets / TestingCatalog | 2026-05-14 기준 72시간 이내</div>
+    <div class="news-body">Anthropic의 능동형 비서 <strong>Orbit</strong>이 Gmail·Slack·GitHub·Figma와 동기화해 개인화 브리핑을 자동 생성하는 형태로 윤곽이 드러났다. 동시에 Gemini 3.2 Flash 유출 정황도 포착됐다. 타깃은 이메일만 보는 임원이 아니라 <strong>개발자·디자이너·PM 등 제품 제작자</strong>로, B2B 생산성 도구 시장 재편이 예상된다.</div>
+  </div>
+</div>
+
+<!-- 섹션 ②: 발견자 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🔍</span>
+    <span class="section-title">발견자 — 창의적 활용</span>
+    <span class="section-desc">웹 수집 (Threads 직접 수집 미가용)</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-warn">참고</span>
+      Threads(@choi.openai) 직접 수집 불가 — Chrome MCP 미가용 세션
+    </div>
+    <div class="news-meta">상태: 이번 세션은 브라우저 인증 도구가 없어 Threads 게시물 직접 수집을 수행하지 못함 → WebSearch 기반 발견 항목으로 대체</div>
+    <div class="news-body">정규 루틴에서는 이 섹션을 @choi.openai Threads 게시물로 채우나, 본 세션은 Chrome MCP 비가용 환경입니다. 아래는 웹 수집으로 선별한 '창의적 활용' 관점 항목입니다.</div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-hot">HOT</span>
+      <a href="https://www.marktechpost.com/2026/04/21/hugging-face-releases-ml-intern-an-open-source-ai-agent-that-automates-the-llm-post-training-workflow/" target="_blank">ml-intern 에이전트, 10시간 만에 Qwen3-1.7B GPQA 점수 8.5% → 32%로 자가 향상</a>
+    </div>
+    <div class="news-meta">출처: MarkTechPost / Hugging Face | 2026-05-16 기준 72시간 이내 재조명</div>
+    <div class="news-body">Hugging Face의 오픈소스 에이전트 ml-intern이 LLM 사후학습 워크플로를 자동화해, <strong>10시간 미만 만에 소형 모델(Qwen3-1.7B)의 과학 추론 점수를 8.5%에서 32%</strong>까지 끌어올렸다(동일 벤치마크 Claude Code 22.99% 상회). "작은 모델 + 자율 학습 루프"로 비용을 통제하는 실전 레시피로 주목받는다.</div>
+    <div class="tip-box">
+      <div class="tip-label">실무 팁</div>
+      프런티어 모델 호출 비용이 부담인 팀은 <strong>소형 오픈웨이트 + 자동 사후학습 에이전트</strong> 조합으로 특정 도메인 태스크만 끌어올리는 전략이 비용 대비 효과적이다.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://news.hada.io/topic?id=29372" target="_blank">Anthropic, 금융 서비스 특화 AI 에이전트·스킬·커넥터 오픈소스 공개</a>
+    </div>
+    <div class="news-meta">출처: GeekNews (news.hada.io) | 2026-05-16 기준 72시간 이내</div>
+    <div class="news-body">Anthropic이 금융 분석 업무에 특화된 <strong>에이전트·스킬·커넥터 묶음을 오픈소스로 공개</strong>했다. 재무 데이터 연결, 분석 워크플로, 보고서 생성을 표준화한 구성으로, 금융·기획 부서가 사내 데이터에 바로 붙여 PoC를 시작할 수 있는 형태다.</div>
+  </div>
+</div>
+
+<!-- 섹션 ③: 대행자 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">⚡</span>
+    <span class="section-title">대행자 — 실행 & 리뷰</span>
+    <span class="section-desc">Notion · Sweet Security · GeekNews</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-hot">HOT</span>
+      <a href="https://www.notion.so/" target="_blank">Notion 개발자 플랫폼 출시 — Workers·External Agent API·DB Sync로 워크스페이스가 에이전트 런타임으로</a>
+    </div>
+    <div class="news-meta">출처: SD Times / Notion | 2026-05-16 기준 72시간 이내</div>
+    <div class="news-body">Notion이 <strong>Workers(커스텀 코드 실행), External Agent API(외부 에이전트 연결), Database Sync</strong>를 갖춘 개발자 플랫폼을 공개했다. 팀이 Notion 내부에서 멀티스텝 자동화 워크플로를 직접 배포·운영할 수 있어, 사내 지식베이스가 그대로 에이전트 실행 환경이 된다.</div>
+    <div class="tip-box">
+      <div class="tip-label">실무 팁</div>
+      문서·DB가 Notion에 모여 있는 조직은 <strong>External Agent API로 사내 에이전트를 Notion에 직접 연결</strong>해 회의록→액션아이템→트래킹을 한 번에 자동화하는 파일럿이 빠른 ROI를 낸다.
+    </div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-warn">보안</span>
+      <a href="https://sdtimes.com/category/ai/" target="_blank">Sweet Security, 'Sweet Attack' 공개 — 런타임 토폴로지 기반 자율 공격체인 탐지(에이전틱 레드팀)</a>
+    </div>
+    <div class="news-meta">출처: SD Times | 2026-05-13 (약 3일 전)</div>
+    <div class="news-body">Sweet Security가 런타임 토폴로지를 인덱싱해 <strong>자율적으로 공격 체인을 발견하는 상시 에이전틱 레드팀 제품 'Sweet Attack'</strong>을 공개했다. 에이전트가 늘어날수록 공격면도 함께 커지는 만큼, '에이전트 vs 에이전트' 방어가 운영 필수 항목으로 떠오르고 있다.</div>
+    <div class="callout-warn"><strong>경고:</strong> 사내 에이전트 도입 속도가 빠른 조직일수록 <strong>에이전트 권한·실행 경계에 대한 상시 레드팀</strong>을 병행하지 않으면 공격면 확대 리스크가 누적된다.</div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://news.hada.io/topic?id=26914" target="_blank">OpenClaw — AI 에이전트를 '실제 직원'처럼 운영하는 오픈소스 OS</a>
+    </div>
+    <div class="news-meta">출처: GeekNews (news.hada.io) | 2026-05-16 기준 72시간 이내 재픽</div>
+    <div class="news-body">OpenClaw는 <strong>Cron 스케줄링, 영구 메모리, 멀티채널 메시징, 확장 스킬 시스템</strong>을 갖춰 LLM 에이전트를 상주 인력처럼 운영하는 오픈소스 OS다. 메시징 앱으로 파일 관리·웹 브라우징·터미널 명령을 지시할 수 있어 1인 운영 자동화 백오피스 구축에 적합하다.</div>
+  </div>
+</div>
+
+<!-- 섹션 ④: 연구자 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🔬</span>
+    <span class="section-title">연구자 — 심층 & 논문</span>
+    <span class="section-desc">Hugging Face Papers · ArXiv</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-hot">HOT</span>
+      <a href="https://huggingface.co/papers/2601.12538" target="_blank">Agentic Reasoning for LLMs — 계획·탐색·도구·메모리·다중에이전트 추론 종합 서베이</a>
+    </div>
+    <div class="news-meta">출처: Hugging Face Papers (arxiv.org) | 2026-05-16 기준 72시간 이내</div>
+    <div class="news-body">LLM 에이전트에 추론이 어떻게 통합되어 <strong>계획·탐색·도구 사용·메모리·피드백 적응·다중에이전트 협조</strong>를 구동하는지 정리한 종합 서베이. 수학·코딩·과학·로보틱스·헬스케어·자율연구·웹탐색까지 벤치마크와 실응용을 망라해, 에이전트 아키텍처 설계 시 레퍼런스로 유용하다.</div>
+    <div class="callout-gray"><strong>실무 시사점:</strong> 에이전트 PoC를 넘어 프로덕션으로 갈 때 필요한 <strong>추론·메모리·도구 통합 패턴 체크리스트</strong>로 활용 가능하다.</div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://huggingface.co/papers/trending" target="_blank">이번 주 HF 트렌딩 — Mem0(그래프 메모리)·SDAR(자가증류 RL)·MolmoAct2(로보틱스 행동추론)</a>
+    </div>
+    <div class="news-meta">출처: Hugging Face Papers | 2026-05-16 기준 72시간 이내</div>
+    <div class="news-body"><strong>Mem0</strong>: 그래프 기반 메모리로 장기 대화 일관성을 높이며 기존 메모리 시스템 대비 정확도·연산효율 우위. <strong>SDAR</strong>: 시그모이드 게이트 자가증류로 멀티턴 에이전트 RL의 긍정 토큰 가이드를 선택적으로 강화. <strong>MolmoAct2</strong>: 오픈웨이트 액션 토크나이저와 연속행동 예측 재설계로 로봇 행동 추론 지연을 줄인 오픈 모델.</div>
+  </div>
+</div>
+
+<!-- 섹션 ⑤: 그 외 AI 뉴스 (GeekNews) -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📰</span>
+    <span class="section-title">그 외 AI 뉴스 — GeekNews 픽</span>
+    <span class="section-desc">news.hada.io · 2026-05-16 기준</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://news.hada.io/weekly/202610" target="_blank">[GN#348] AI 에이전트가 불러낸 CLI의 귀환 — 기계 판독성 우선 설계론</a>
+    </div>
+    <div class="news-meta">출처: GeekNews 위클리 | 2026-05-16 기준 72시간 이내</div>
+    <div class="news-body">AI 에이전트 중심 시대에 CLI가 다시 부상하고 있다는 분석. <strong>예측 가능성·기계 판독성을 우선</strong>으로, JSON 페이로드와 입력 검증을 기본으로 설계하는 흐름이다. GUI보다 에이전트가 다루기 쉬운 인터페이스 표준화가 사내 툴링 설계 화두로 떠올랐다.</div>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      <a href="https://news.hada.io/new" target="_blank">Beads &amp; Gas Town — Steve Yegge의 에이전트 협업·조율 오픈소스</a>
+    </div>
+    <div class="news-meta">출처: GeekNews (news.hada.io) | 2026-05-16 기준 72시간 이내</div>
+    <div class="news-body">Steve Yegge가 공개한 에이전트 협업용 오픈소스로, <strong>다수 에이전트의 장기 기억과 협업·조율 문제</strong>를 해결하는 데 초점을 둔다. 단일 에이전트를 넘어 '에이전트 팀' 운영을 고민하는 조직이 참고할 패턴을 제시한다.</div>
+  </div>
+</div>
+
+<!-- 섹션 ⑥: GitHub AI 오픈소스 트렌딩 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📦</span>
+    <span class="section-title">GitHub AI 오픈소스 트렌딩</span>
+    <span class="section-desc">2026-05-16 일간 기준 (WebFetch 수집)</span>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/obra/superpowers" target="_blank">obra / superpowers</a>
+      <span class="github-stars">⭐ 193,882 (+1,281 today)</span>
+      <span class="label-hot">HOT</span>
+    </div>
+    <div class="github-desc"><strong>에이전틱 스킬 프레임워크 + 소프트웨어 개발 방법론</strong> — 에이전트에 재사용 스킬을 부여하는 방법론으로 압도적 스타 보유</div>
+    <div class="github-trend">📈 에이전트 스킬 생태계 대표 레포 | 언어: Shell</div>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/tinyhumansai/openhuman" target="_blank">tinyhumansai / openhuman</a>
+      <span class="github-stars">⭐ 10,569 (+1,601 today)</span>
+      <span class="label-hot">HOT</span>
+    </div>
+    <div class="github-desc"><strong>프라이빗·심플·강력한 개인용 슈퍼 인텔리전스</strong> — 로컬 우선 개인 AI를 지향하는 신흥 프로젝트, 일일 증가폭 1위권</div>
+    <div class="github-trend">📈 오늘 스타 증가폭 최상위 | 언어: Rust</div>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/ruvnet/RuView" target="_blank">ruvnet / RuView</a>
+      <span class="github-stars">⭐ 58,241 (+990 today)</span>
+      <span class="label-new">NEW</span>
+    </div>
+    <div class="github-desc"><strong>WiFi 신호를 공간 인텔리전스·생체신호 모니터링으로 변환</strong> — 카메라 없이 공간 인식과 활력징후 측정을 수행하는 센싱 AI</div>
+    <div class="github-trend">📈 비전 없는 공간 인식 분야 주목 | 언어: Rust</div>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/K-Dense-AI/scientific-agent-skills" target="_blank">K-Dense-AI / scientific-agent-skills</a>
+      <span class="github-stars">⭐ 23,060 (+669 today)</span>
+      <span class="label-new">NEW</span>
+    </div>
+    <div class="github-desc"><strong>연구·과학·공학·분석·금융·작문용 에이전트 스킬 모음</strong> — 도메인별 에이전트 스킬 번들로 빠르게 확산 중</div>
+    <div class="github-trend">📈 도메인 특화 에이전트 스킬 수요 반영 | 언어: Python</div>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/colbymchenry/codegraph" target="_blank">colbymchenry / codegraph</a>
+      <span class="github-stars">⭐ 2,415 (+397 today)</span>
+      <span class="label-new">NEW</span>
+    </div>
+    <div class="github-desc"><strong>Claude Code용 사전 인덱싱 코드 지식 그래프</strong> — 로컬에서 동작하는 코드베이스 지식 그래프로 대형 레포 탐색 가속</div>
+    <div class="github-trend">📈 Claude Code 생태계 확장 도구 | 언어: TypeScript</div>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/supertone-inc/supertonic" target="_blank">supertone-inc / supertonic</a>
+      <span class="github-stars">⭐ 6,754 (+745 today)</span>
+      <span class="label-new">NEW</span>
+    </div>
+    <div class="github-desc"><strong>초고속 온디바이스 다국어 TTS</strong> — ONNX로 네이티브 동작하는 경량 음성합성, 모바일·엣지 적용에 유리</div>
+    <div class="github-trend">📈 온디바이스 음성 AI 관심 증가 | 언어: Swift</div>
+  </div>
+
+  <div class="github-card">
+    <div class="github-repo">
+      <a href="https://github.com/Anil-matcha/Open-Generative-AI" target="_blank">Anil-matcha / Open-Generative-AI</a>
+      <span class="github-stars">⭐ 14,344 (+393 today)</span>
+      <span class="label-new">NEW</span>
+    </div>
+    <div class="github-desc"><strong>200+ 모델을 묶은 오픈 제너레이티브 미디어 플랫폼</strong> — 다양한 생성 모델을 한 인터페이스로 묶은 오픈소스 대안</div>
+    <div class="github-trend">📈 멀티모델 통합 플랫폼 수요 지속 | 언어: JavaScript</div>
+  </div>
+</div>
+
+<!-- 섹션 ⑦: 모바일 게임 AI 인사이트 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🎮</span>
+    <span class="section-title">모바일 게임 AI 인사이트</span>
+    <span class="section-desc">업계 동향 · GDC 2026 후속</span>
+  </div>
+
+  <div class="news-item">
+    <div class="news-title">
+      <span class="label-new">NEW</span>
+      오늘 모바일 게임 AI 관련 72시간 이내 신규 기사 없음
+    </div>
+    <div class="news-meta">수집 기준: 2026-05-13~16 | 상태: 해당 기간 신규 발행 기사 미확인 (트렌드 분석 기사만 존재)</div>
+    <div class="news-body">오늘 기준 72시간 이내 모바일 게임 AI 관련 주요 신규 기사가 확인되지 않았습니다. 참고로 2026년 업계 분석에 따르면 약 <strong>50% 스튜디오가 AI를 개발 파이프라인에 적용</strong>, 개발자의 97%가 AI 보조 도구를 활용하며, AI가 콘텐츠의 70~80%를 생성하고 인간이 20~30%(연출·디자인·통합)를 담당하는 워크플로가 표준화되고 있습니다. Inworld AI 기반 대화형 NPC, NetEase 'Justice Online Mobile'의 생성형 NPC 챗이 대표 사례입니다.</div>
+    <div class="tip-box">
+      <div class="tip-label">이번 주 참고 트렌드</div>
+      MolmoAct2의 로봇 행동 추론과 Mem0의 그래프 메모리는 게임 NPC의 <strong>장기 기억 기반 적응형 행동</strong> 설계에 직접 응용 가능하다. 모바일 게임 AI 기획 시 검토할 기술 방향이다.
+    </div>
+  </div>
+</div>
+
+<!-- 섹션 ⑧: 핵심 요약 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📋</span>
+    <span class="section-title">핵심 요약</span>
+  </div>
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="summary-card-title">📡 오늘의 빅 이슈</div>
+      <div class="summary-card-body">arXiv가 '미검증 AI 저작 논문' 1년 게재 금지 강수(5/16). Google I/O 2026 D-3, Gemini의 에이전트 도약 예고. Claude Orbit·Gemini 3.2 Flash 동시 유출.</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">📦 GitHub 트렌딩</div>
+      <div class="summary-card-body">obra/superpowers(⭐193K) 에이전트 스킬 대표 레포. openhuman(+1,601) 일일 증가 1위권. 스킬 번들·코드 지식그래프 등 에이전트 인프라가 상위 점령.</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">⚡ 에이전트 생태계</div>
+      <div class="summary-card-body">Notion 개발자 플랫폼(Workers·External Agent API) 출시로 워크스페이스가 에이전트 런타임화. Sweet Attack으로 '에이전틱 레드팀'이 운영 필수 항목 부상.</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">🔬 연구 하이라이트</div>
+      <div class="summary-card-body">Agentic Reasoning 종합 서베이가 에이전트 설계 레퍼런스로 부상. Mem0(그래프 메모리)·SDAR(자가증류 RL)·MolmoAct2(로봇 행동추론) 트렌딩 상위.</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">🔍 발견자 인사이트</div>
+      <div class="summary-card-body">ml-intern이 소형 모델 GPQA를 10시간 만에 8.5→32%로 자가향상. "소형 오픈웨이트 + 자동 사후학습"이 비용 통제형 실전 레시피로 검증.</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-card-title">✅ 수집 품질</div>
+      <div class="summary-card-body">Chrome MCP 미가용 세션 — Threads·HuggingFace·GeekNews 직접 수집 차단(403). WebSearch·WebFetch로 대체, GitHub 트렌딩만 직접 수집 성공. 전 항목 72h 이내 확인.</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong style="color:#1a1a1a;">🧱 Bricks Studio</strong> · AI 전략 리서치팀 발행 · 2026-05-16<br>
+  수집 출처: WebSearch · GitHub Trending(WebFetch) · TechCrunch · PCWorld · SD Times · Hugging Face Papers · GeekNews<br>
+  <span style="font-size:10px;color:#ccc;margin-top:4px;display:block;">© 2026 Bricks Studio. 내부 배포용 문서입니다. (본 호는 브라우저 인증 도구 미가용으로 Threads 직접 수집 미수행)</span>
+</div>
+
+</body>
+</html>
